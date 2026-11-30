@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <!-- Pinned CDN Libraries: Tesseract.js v5, PDF.js v3 (UMD), Chart.js v4 (UMD) -->
+  <!-- Pinned CDN Libraries: Tesseract.js v5.1.1, PDF.js v3.11.174, Chart.js v4.4.1 -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -102,7 +101,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 20px 20px;
+      padding: 18px 20px;
     }
 
     .header-inner {
@@ -160,15 +159,24 @@
       border: 1px solid var(--border);
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       font-weight: 600;
+      max-width: 440px;
     }
 
     /* Navigation Tabs */
     .nav-bar {
       max-width: 1120px;
-      margin: 20px auto 0;
+      margin: 18px auto 0;
       padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-tabs {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -202,7 +210,7 @@
     /* Main Container */
     main {
       max-width: 1120px;
-      margin: 18px auto 0;
+      margin: 16px auto 0;
       padding: 0 16px;
     }
 
@@ -246,11 +254,51 @@
       margin-top: 2px;
     }
 
+    /* Summary Strip */
+    .summary-strip {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-strip.visible {
+      display: flex;
+    }
+
+    .summary-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .summary-chip.within {
+      background: var(--within-bg);
+      color: var(--within-text);
+      border-color: var(--within-border);
+    }
+
+    .summary-chip.outside {
+      background: var(--below-bg);
+      color: var(--below-text);
+      border-color: var(--below-border);
+    }
+
+    .summary-chip.review {
+      background: var(--above-bg);
+      color: var(--above-text);
+      border-color: var(--above-border);
+    }
+
     /* Buttons */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -270,9 +318,14 @@
       transition: all 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       background: var(--surface-alt);
       border-color: #a9c7c2;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -281,7 +334,7 @@
       color: #ffffff;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-dark);
       border-color: var(--primary-dark);
     }
@@ -292,7 +345,7 @@
       color: var(--primary-dark);
     }
 
-    .btn-soft:hover {
+    .btn-soft:hover:not(:disabled) {
       background: #d2e9e6;
     }
 
@@ -302,7 +355,7 @@
       color: var(--above-text);
     }
 
-    .btn-danger:hover {
+    .btn-danger:hover:not(:disabled) {
       background: #f9d5d9;
     }
 
@@ -324,6 +377,12 @@
       font-size: 0.82rem;
     }
 
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
     /* Upload Zone */
     .upload-grid {
       display: grid;
@@ -342,7 +401,7 @@
       border: 2px dashed #8cbcb6;
       background: var(--primary-tint);
       border-radius: var(--radius);
-      padding: 28px 18px;
+      padding: 26px 18px;
       text-align: center;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
@@ -350,7 +409,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .drop-zone.dragover {
@@ -370,6 +429,24 @@
       justify-content: center;
     }
 
+    .upload-options {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .upload-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
     /* Preview Box */
     .preview-box {
       border: 1px solid var(--border);
@@ -382,6 +459,7 @@
       justify-content: center;
       overflow: hidden;
       padding: 10px;
+      position: relative;
     }
 
     .preview-box img,
@@ -691,7 +769,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 880px;
+      min-width: 940px;
       font-size: 0.9rem;
     }
 
@@ -805,6 +883,50 @@
       border-color: var(--missing-border);
     }
 
+    .conf-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .ocr-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Neutral Range Ruler (I2) */
+    .range-ruler-wrap {
+      margin-top: 6px;
+      width: 126px;
+    }
+
+    .range-ruler-track {
+      position: relative;
+      height: 8px;
+      background: #dce8e6;
+      border-radius: 999px;
+      overflow: visible;
+    }
+
+    .range-ruler-zone {
+      position: absolute;
+      top: 0;
+      height: 8px;
+      background: #7ec4bc;
+      border-radius: 999px;
+    }
+
+    .range-ruler-pin {
+      position: absolute;
+      top: -3px;
+      width: 4px;
+      height: 14px;
+      background: #0e2a2b;
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+
     /* Save Report Bar */
     .save-bar {
       display: flex;
@@ -881,6 +1003,17 @@
       border-radius: 10px;
       padding: 15px;
       background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .explain-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .explain-card h4 {
@@ -945,7 +1078,7 @@
       font-size: 0.92rem;
     }
 
-    /* Confirmation Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -965,10 +1098,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 12px 32px rgba(6, 78, 78, 0.22);
+    }
+
+    .modal-card.modal-wide {
+      max-width: 720px;
     }
 
     .modal-card h3 {
@@ -980,13 +1117,30 @@
     .modal-card p {
       font-size: 0.92rem;
       color: var(--text);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+    }
+
+    .source-crop-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 10px;
+      margin-bottom: 14px;
+      text-align: center;
+      overflow: auto;
+      max-height: 360px;
+    }
+
+    .source-crop-wrap canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
     }
 
     @media print {
@@ -1032,24 +1186,27 @@
           <p>Medical Report Understanding &amp; Health Record Companion</p>
         </div>
       </div>
-      <div class="privacy-badge" title="All OCR, voice notes, and storage stay locally in your browser">
+      <div class="privacy-badge" title="Reports stay on your device. Voice input may use your browser's speech service.">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        <span>Your report never leaves your device.</span>
+        <span>Reports stay on your device. Voice input may use your browser's speech service.</span>
       </div>
     </div>
   </header>
 
   <!-- Navigation Tabs -->
   <nav class="nav-bar no-print" aria-label="Primary navigation">
-    <button type="button" class="nav-btn active" data-tab="analyzeTab" onclick="switchTab('analyzeTab')">
-      1. Analyze Report
-    </button>
-    <button type="button" class="nav-btn" data-tab="historyTab" onclick="switchTab('historyTab')">
-      2. Saved History &amp; Trends (<span id="historyCountBadge">0</span>)
-    </button>
+    <div class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="analyzeTab" onclick="switchTab('analyzeTab')">
+        1. Analyze Report
+      </button>
+      <button type="button" class="nav-btn" data-tab="historyTab" onclick="switchTab('historyTab')">
+        2. Saved History &amp; Trends (<span id="historyCountBadge">0</span>)
+      </button>
+    </div>
+    <button type="button" class="btn btn-sm" onclick="requestResetAnalyzer()">Reset Analyzer</button>
   </nav>
 
   <main>
@@ -1061,7 +1218,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Upload Lab Report</h2>
-            <p class="card-subtitle">Supports JPG, PNG, and PDF files. Images are enhanced locally and table columns are rebuilt via OCR coordinates.</p>
+            <p class="card-subtitle">Supports JPG, PNG, and PDF. Digital PDFs are read instantaneously; scanned pages use enhanced local OCR.</p>
           </div>
           <button type="button" class="btn btn-soft" onclick="loadSampleReport()">
             Load sample report
@@ -1083,9 +1240,16 @@
               <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" hidden />
             </div>
 
+            <div class="upload-options">
+              <label title="Boosts contrast further for faint or shadowed phone photos">
+                <input type="checkbox" id="highContrastToggle" />
+                High-contrast boost (for dim photos)
+              </label>
+            </div>
+
             <div id="progressWrap" class="progress-wrap">
               <div class="progress-label">
-                <span id="progressStatus">Preparing OCR...</span>
+                <span id="progressStatus">Preparing...</span>
                 <span id="progressPercent">0%</span>
               </div>
               <div class="progress-track">
@@ -1105,8 +1269,11 @@
         <details class="raw-box" id="rawTextDetails">
           <summary>View / Edit Raw Extracted Text</summary>
           <div class="raw-box-body">
-            <textarea id="rawOcrText" class="raw-textarea" placeholder="Extracted OCR text will appear here. You can also paste or edit text and click Re-parse Text."></textarea>
-            <button type="button" class="btn btn-sm btn-soft" onclick="reparseFromTextarea()">Re-parse Text</button>
+            <textarea id="rawOcrText" class="raw-textarea" placeholder="Extracted text will appear here. You can also paste or edit lab lines and click Re-parse Text."></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-soft" onclick="reparseFromTextarea()">Re-parse Text</button>
+              <button type="button" class="btn btn-sm" onclick="copyRawText()">Copy Raw Text</button>
+            </div>
           </div>
         </details>
       </div>
@@ -1182,12 +1349,15 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Detected Lab Values</h2>
-            <p class="card-subtitle">Review and edit any value, unit, method, or lab-printed range below. Highlighted rows indicate low OCR confidence that should be checked.</p>
+            <p class="card-subtitle">Review, edit, and verify each reading below. Highlighted rows indicate low OCR confidence that should be checked.</p>
           </div>
           <div class="btn-row no-print">
+            <button type="button" class="btn btn-sm btn-soft" onclick="markAllVerified()">✓ Mark all verified</button>
             <button type="button" class="btn btn-sm btn-soft" onclick="addManualRow()">+ Add Test Row</button>
           </div>
         </div>
+
+        <div id="summaryStrip" class="summary-strip" aria-live="polite"></div>
 
         <div class="table-wrap">
           <table>
@@ -1198,8 +1368,8 @@
                 <th>Unit</th>
                 <th>Reference Range (Lab Printed)</th>
                 <th>Method (Optional)</th>
-                <th>OCR Confidence</th>
-                <th>Status</th>
+                <th>Verification / OCR</th>
+                <th>Status &amp; Range Ruler</th>
                 <th class="no-print">Action</th>
               </tr>
             </thead>
@@ -1223,12 +1393,15 @@
           <div class="field-group">
             <label for="reportDateInput">Report Date:</label>
             <input type="date" id="reportDateInput" class="input-control" onchange="handleManualDateChange()" />
-            <span id="dateStatusBadge" class="confirm-badge confirmed">Date Ready</span>
+            <span id="dateStatusBadge" class="confirm-badge confirmed">✓ Date Confirmed</span>
             <input type="text" id="reportLabelInput" class="input-control" placeholder="Optional label (e.g. Annual Checkup)" />
           </div>
-          <button type="button" class="btn btn-primary" onclick="saveReport()">
-            Save Report to Device
-          </button>
+          <div class="btn-row">
+            <button type="button" id="cancelEditBtn" class="btn btn-sm" style="display: none;" onclick="cancelEditingSavedReport()">Save as New</button>
+            <button type="button" id="saveReportBtn" class="btn btn-primary" onclick="saveReport()">
+              Save Report to Device
+            </button>
+          </div>
         </div>
         <div id="saveAlert" class="alert" role="status"></div>
       </div>
@@ -1246,6 +1419,7 @@
           </div>
         </div>
 
+        <div id="explainAlert" class="alert" role="status"></div>
         <div id="explanationsContainer" class="explanations-grid">
           <div class="empty-state">Detected tests will show plain-language explanations here.</div>
         </div>
@@ -1259,6 +1433,8 @@
             <p class="card-subtitle">Includes your confirmed notes and neutral prompts for readings outside the lab's printed range.</p>
           </div>
           <div class="btn-row no-print">
+            <button type="button" class="btn btn-sm btn-soft" onclick="openDoctorHandoffCard()">Doctor Handoff Card</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="requestWhatsAppShare()">Share via WhatsApp</button>
             <button type="button" class="btn btn-sm" onclick="copyQuestions()">Copy</button>
             <button type="button" class="btn btn-sm" onclick="window.print()">Print</button>
           </div>
@@ -1294,7 +1470,7 @@
 
         <div id="trendCompatAlert" class="alert" role="status"></div>
 
-        <div class="chart-box">
+        <div id="chartBox" class="chart-box">
           <canvas id="trendChartCanvas"></canvas>
         </div>
 
@@ -1326,9 +1502,17 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Saved Reports on This Device</h2>
-            <p class="card-subtitle">Stored locally in browser storage only.</p>
+            <p class="card-subtitle">Stored locally in browser storage only. Export a JSON backup anytime.</p>
+          </div>
+          <div class="btn-row">
+            <input type="search" id="historySearchInput" class="input-control" placeholder="Search date or label..." oninput="renderHistory()" />
+            <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJson()">Export Backup</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('importBackupInput').click()">Import Backup</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="requestDeleteAllData()">Delete all data</button>
+            <input type="file" id="importBackupInput" accept=".json,application/json" hidden />
           </div>
         </div>
+        <div id="historyAlert" class="alert" role="status"></div>
         <div id="historyList" class="history-list">
           <div class="empty-state">No saved reports yet.</div>
         </div>
@@ -1349,9 +1533,23 @@
     </div>
   </div>
 
+  <!-- Source Proof Modal (I1) -->
+  <div id="sourceProofModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sourceProofTitle">
+    <div class="modal-card modal-wide">
+      <h3 id="sourceProofTitle">OCR Source Proof</h3>
+      <p id="sourceProofSubtitle" class="card-subtitle" style="margin-bottom: 12px;"></p>
+      <div class="source-crop-wrap">
+        <canvas id="sourceProofCanvas"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="sourceProofCloseBtn" class="btn btn-sm btn-primary" onclick="closeSourceModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
-       MediLens – Client-Side Medical Report Understanding & Health Record App
+       MediLens – Fast Client-Side Medical Report Understanding & Record App
        ========================================================================= */
 
     if (typeof pdfjsLib !== "undefined") {
@@ -1365,6 +1563,13 @@
     let currentRows = [];
     let currentLang = "en";
     let trendChartInstance = null;
+    let editingReportId = null;
+    let lastProcessedCanvases = [];
+    let renderedExplainTests = [];
+
+    // Cached OCR worker for speed across multiple uploads
+    let cachedOcrWorker = null;
+    let activeOcrProgressHandler = null;
 
     // Date confirmation state
     let isDateConfirmed = true;
@@ -1376,15 +1581,15 @@
     let voiceSessionBaseText = "";
     let isNotesConfirmed = false;
 
-    // Modal state
+    // Modal state & focus restoration (B8)
     let pendingModalCallback = null;
+    let lastFocusedBeforeModal = null;
 
     /* -------------------------------------------------------------------------
        1. Test Alias Normalization Dictionary (Canonical Lab Tests)
-       Note: HbA1c and Free/Total T3/T4 are explicitly separated!
        ------------------------------------------------------------------------- */
     const TEST_ALIASES = {
-      // Glycated Hemoglobin (checked first in normalizeTestName)
+      // Glycated Hemoglobin (always prioritized before Hemoglobin)
       "hba1c": "HbA1c",
       "hb a1c": "HbA1c",
       "a1c": "HbA1c",
@@ -1477,7 +1682,6 @@
       "tsh ultrasensitive": "TSH",
       "ultrasensitive tsh": "TSH",
 
-      // Thyroid T3 & T4 strictly separated into Free vs Total
       "free t3": "Free T3",
       "ft3": "Free T3",
       "f t3": "Free T3",
@@ -1526,7 +1730,6 @@
       "bun": "Urea",
       "blood urea nitrogen": "Urea",
 
-      // Newly added tests
       "sgpt": "SGPT (ALT)",
       "alt": "SGPT (ALT)",
       "sgpt alt": "SGPT (ALT)",
@@ -1582,7 +1785,20 @@
       "k+": "Potassium"
     };
 
+    // B7: Very short aliases must ONLY match when the WHOLE cleaned test name equals the alias
+    const EXACT_ONLY_SHORT_ALIASES = new Set([
+      "k", "na", "alt", "ast", "tg", "plt", "bun", "creat", "hb", "mch", "mcv"
+    ]);
+
     const CANONICAL_TESTS = Array.from(new Set(Object.values(TEST_ALIASES)));
+    const SORTED_ALIASES = Object.keys(TEST_ALIASES).sort((a, b) => b.length - a.length);
+    const ALIAS_REGEX_LIST = SORTED_ALIASES
+      .filter((alias) => !EXACT_ONLY_SHORT_ALIASES.has(alias))
+      .map((alias) => ({
+        alias,
+        canonical: TEST_ALIASES[alias],
+        regex: new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i")
+      }));
 
     /* -------------------------------------------------------------------------
        2. Simple Plain-Language Explanations Dictionary (English + Simple Hindi)
@@ -1664,7 +1880,6 @@
         en: "Measures only the unbound, active form of thyroxine (T4) available to body tissues.",
         hi: "यह खून में मौजूद केवल मुक्त और सक्रिय टी4 (थायरॉक्सिन) हार्मोन को मापता है।"
       },
-      // Legacy fallback keys for older saved reports
       "T3": {
         en: "Measures triiodothyronine (T3), a hormone made by the thyroid gland that affects body energy use.",
         hi: "यह टी3 हार्मोन को मापता है, जिसे थायरॉइड ग्रंथि बनाती है और जो शरीर की ऊर्जा के उपयोग से जुड़ा है।"
@@ -1731,7 +1946,7 @@
        App Initialization & Navigation
        ------------------------------------------------------------------------- */
     function initApp() {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getLocalTodayIso();
       const dateInput = document.getElementById("reportDateInput");
       if (dateInput) {
         dateInput.max = today;
@@ -1740,6 +1955,7 @@
         }
       }
       updateDateConfirmUI();
+      updateEditModeUI();
 
       const dropZone = document.getElementById("dropZone");
       const fileInput = document.getElementById("fileInput");
@@ -1772,8 +1988,14 @@
       fileInput.addEventListener("change", (e) => {
         if (e.target.files && e.target.files.length > 0) {
           handleUpload(e.target.files[0]);
+          e.target.value = "";
         }
       });
+
+      const importInput = document.getElementById("importBackupInput");
+      if (importInput) {
+        importInput.addEventListener("change", handleImportBackup);
+      }
 
       document.getElementById("confirmModalOkBtn").addEventListener("click", () => {
         const cb = pendingModalCallback;
@@ -1781,19 +2003,102 @@
         if (typeof cb === "function") cb();
       });
 
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (document.getElementById("confirmModal").classList.contains("open")) {
+            closeConfirmModal();
+          } else if (document.getElementById("sourceProofModal").classList.contains("open")) {
+            closeSourceModal();
+          }
+        }
+      });
+
+      window.addEventListener("beforeunload", () => {
+        if (cachedOcrWorker) {
+          try {
+            cachedOcrWorker.terminate();
+          } catch (_) {}
+          cachedOcrWorker = null;
+        }
+      });
+
       renderHistory();
+      runParserTests();
     }
 
-    function openConfirmModal(title, message, onConfirm) {
+    function getLocalTodayIso() {
+      const now = new Date();
+      const yr = now.getFullYear();
+      const mo = String(now.getMonth() + 1).padStart(2, "0");
+      const da = String(now.getDate()).padStart(2, "0");
+      return `${yr}-${mo}-${da}`;
+    }
+
+    function openConfirmModal(title, message, onConfirm, confirmLabel = "Confirm", isDanger = true) {
+      lastFocusedBeforeModal = document.activeElement;
       document.getElementById("confirmModalTitle").textContent = title;
       document.getElementById("confirmModalMessage").textContent = message;
+      const okBtn = document.getElementById("confirmModalOkBtn");
+      okBtn.textContent = confirmLabel;
+      okBtn.className = isDanger ? "btn btn-sm btn-danger" : "btn btn-sm btn-primary";
       pendingModalCallback = onConfirm;
       document.getElementById("confirmModal").classList.add("open");
+      setTimeout(() => okBtn.focus(), 0);
     }
 
     function closeConfirmModal() {
       document.getElementById("confirmModal").classList.remove("open");
       pendingModalCallback = null;
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    function openSourceProof(index) {
+      const row = currentRows[index];
+      if (!row || !row.bbox || typeof row.pageIndex !== "number") return;
+      const sourceCanvas = lastProcessedCanvases[row.pageIndex];
+      if (!sourceCanvas) return;
+
+      lastFocusedBeforeModal = document.activeElement;
+      const bbox = row.bbox;
+      const padX = Math.max(90, Math.round(bbox.width * 2.5));
+      const padY = Math.max(45, Math.round(bbox.height * 2.2));
+
+      const cropX = Math.max(0, Math.floor(bbox.left - padX));
+      const cropY = Math.max(0, Math.floor(bbox.top - padY));
+      const cropW = Math.min(sourceCanvas.width - cropX, Math.ceil(bbox.width + padX * 2));
+      const cropH = Math.min(sourceCanvas.height - cropY, Math.ceil(bbox.height + padY * 2));
+
+      const outCanvas = document.getElementById("sourceProofCanvas");
+      outCanvas.width = Math.max(1, cropW);
+      outCanvas.height = Math.max(1, cropH);
+
+      const ctx = outCanvas.getContext("2d");
+      ctx.drawImage(sourceCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+      // Draw amber highlight around the OCR-detected value box
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bbox.left - cropX - 3, bbox.top - cropY - 3, bbox.width + 6, bbox.height + 6);
+      ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+      ctx.fillRect(bbox.left - cropX - 3, bbox.top - cropY - 3, bbox.width + 6, bbox.height + 6);
+
+      document.getElementById("sourceProofTitle").textContent = `Source Proof: ${row.test}`;
+      document.getElementById("sourceProofSubtitle").textContent =
+        `Page ${row.pageIndex + 1} • Detected value "${row.value}" (highlighted in amber)`;
+
+      document.getElementById("sourceProofModal").classList.add("open");
+      setTimeout(() => document.getElementById("sourceProofCloseBtn").focus(), 0);
+    }
+
+    function closeSourceModal() {
+      document.getElementById("sourceProofModal").classList.remove("open");
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
     }
 
     function switchTab(tabId) {
@@ -1850,6 +2155,43 @@
       fillEl.style.width = clamped + "%";
     }
 
+    function requestResetAnalyzer() {
+      if (
+        currentRows.length === 0 &&
+        !document.getElementById("rawOcrText").value.trim() &&
+        !document.getElementById("patientNotesInput").value.trim()
+      ) {
+        resetAnalyzer();
+        return;
+      }
+      openConfirmModal(
+        "Reset Current Analyzer?",
+        "This will clear the current preview, parsed table, and notes (saved reports in History are not affected).",
+        resetAnalyzer
+      );
+    }
+
+    function resetAnalyzer() {
+      currentRows = [];
+      lastProcessedCanvases = [];
+      editingReportId = null;
+      isDateConfirmed = true;
+      detectedDatePending = null;
+      document.getElementById("rawOcrText").value = "";
+      document.getElementById("reportDateInput").value = getLocalTodayIso();
+      document.getElementById("reportLabelInput").value = "";
+      document.getElementById("previewBox").innerHTML =
+        `<div class="preview-placeholder">Report preview will appear here after selecting a file.</div>`;
+      clearPatientNotes();
+      hideAlert("statusAlert");
+      hideAlert("saveAlert");
+      updateDateConfirmUI();
+      updateEditModeUI();
+      renderTable();
+      renderExplanations();
+      generateDoctorQuestions();
+    }
+
     /* -------------------------------------------------------------------------
        Date Auto-Detection & User Confirmation
        ------------------------------------------------------------------------- */
@@ -1865,8 +2207,7 @@
       }
 
       const iso = `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const today = new Date().toISOString().slice(0, 10);
-      return iso <= today ? iso : null;
+      return iso <= getLocalTodayIso() ? iso : null;
     }
 
     function detectReportDate(text) {
@@ -1896,33 +2237,34 @@
           score -= 10;
         }
 
-        // YYYY-MM-DD
         let m = line.match(/\b(20\d{2}|19\d{2})[-\/](\d{1,2})[-\/](\d{1,2})\b/);
         if (m) {
           const iso = toIsoDateIfValid(m[1], m[2], m[3]);
           if (iso) candidates.push({ iso, score });
         }
 
-        // DD/MM/YYYY or DD-MM-YYYY or DD.MM.YY
         m = line.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/);
         if (m) {
           let yr = parseInt(m[3], 10);
           if (yr < 100) yr += 2000;
-          const iso = toIsoDateIfValid(yr, m[2], m[1]);
+          let iso = toIsoDateIfValid(yr, m[2], m[1]);
+          if (!iso && parseInt(m[2], 10) > 12) {
+            iso = toIsoDateIfValid(yr, m[1], m[2]);
+          }
           if (iso) candidates.push({ iso, score });
         }
 
-        // DD Mon YYYY (e.g. 14 Mar 2026)
-        m = line.match(/\b(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s,\-]+(\d{4})\b/);
+        m = line.match(/\b(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s,\-]+(\d{2,4})\b/);
         if (m) {
           const monNum = MONTHS[m[2].toLowerCase()];
           if (monNum) {
-            const iso = toIsoDateIfValid(m[3], monNum, m[1]);
+            let yr = parseInt(m[3], 10);
+            if (yr < 100) yr += 2000;
+            const iso = toIsoDateIfValid(yr, monNum, m[1]);
             if (iso) candidates.push({ iso, score });
           }
         }
 
-        // Mon DD, YYYY (e.g. Mar 14, 2026)
         m = line.match(/\b([A-Za-z]{3,9})[\s]+(\d{1,2})[\s,\-]+(\d{4})\b/);
         if (m) {
           const monNum = MONTHS[m[1].toLowerCase()];
@@ -1960,12 +2302,30 @@
         bar.classList.add("visible");
         text.textContent = `Auto-detected report date: ${detectedDatePending}. Please verify this matches your printed report.`;
         badge.className = "confirm-badge pending";
-        badge.textContent = "Confirm Date";
+        badge.textContent = "⚠ Confirm Date";
       } else {
         bar.classList.remove("visible");
         badge.className = "confirm-badge confirmed";
         badge.textContent = "✓ Date Confirmed";
       }
+    }
+
+    function updateEditModeUI() {
+      const saveBtn = document.getElementById("saveReportBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      if (editingReportId) {
+        saveBtn.textContent = "Update Saved Report";
+        cancelBtn.style.display = "inline-flex";
+      } else {
+        saveBtn.textContent = "Save Report to Device";
+        cancelBtn.style.display = "none";
+      }
+    }
+
+    function cancelEditingSavedReport() {
+      editingReportId = null;
+      updateEditModeUI();
+      showAlert("saveAlert", "Switched to saving as a new report entry.", "info", false);
     }
 
     /* -------------------------------------------------------------------------
@@ -2011,6 +2371,7 @@
         };
 
         recognitionInstance.onresult = (event) => {
+          if (!isListening) return;
           let sessionFinal = "";
           let sessionInterim = "";
 
@@ -2153,10 +2514,11 @@
       const text = check.text;
 
       const prompts = [];
+      // B3: Hindi duration check uses only specific duration words
       const hasDuration =
         /\b(\d+|one|two|three|four|five|six|seven|few|several|many|today|yesterday|week|weeks|day|days|month|months|year|years|hour|hours|since|from)\b/i.test(
           text
-        ) || /(दिन|दिनों|हफ्त|सप्ताह|महीन|साल|कल|आज|सुबह|शाम|घंटे|से)/.test(text);
+        ) || /(दिन|दिनों|हफ्त|सप्ताह|महीन|साल|कल|आज|घंटे|बरस)/.test(text);
 
       if (!hasDuration) {
         prompts.push(
@@ -2257,6 +2619,14 @@
     }
 
     function clearPatientNotes() {
+      if (isListening && recognitionInstance) {
+        isListening = false;
+        try {
+          recognitionInstance.abort();
+        } catch (_) {}
+      }
+      voiceSessionBaseText = "";
+
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -2265,6 +2635,7 @@
       notesEl.classList.remove("input-invalid");
       isNotesConfirmed = false;
       document.getElementById("clarifyBox").classList.remove("visible");
+      document.getElementById("liveTranscript").textContent = "";
       hideAlert("voiceAlert");
       updateNotesConfirmBadge();
       generateDoctorQuestions();
@@ -2297,9 +2668,9 @@
     }
 
     /* -------------------------------------------------------------------------
-       Image & PDF Preprocessing + Tesseract TSV Bounding-Box OCR
+       Fast Digital PDF Text Extraction + Image Preprocessing + Cached OCR Worker
        ------------------------------------------------------------------------- */
-    function preprocessCanvasForOCR(source) {
+    function preprocessCanvasForOCR(source, highContrast = false) {
       const srcW = source.naturalWidth || source.videoWidth || source.width;
       const srcH = source.naturalHeight || source.videoHeight || source.height;
 
@@ -2307,7 +2678,13 @@
         throw new Error("Image dimensions could not be read.");
       }
 
-      const scale = srcW < 2200 ? Math.min(3, 2200 / srcW) : 1;
+      let scale = 1;
+      if (srcW < 1500) {
+        scale = Math.min(2.0, 1650 / srcW);
+      } else if (srcW > 2200) {
+        scale = 1800 / srcW;
+      }
+
       const targetW = Math.round(srcW * scale);
       const targetH = Math.round(srcH * scale);
 
@@ -2315,21 +2692,25 @@
       canvas.width = targetW;
       canvas.height = targetH;
 
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(source, 0, 0, targetW, targetH);
 
       const imageData = ctx.getImageData(0, 0, targetW, targetH);
       const data = imageData.data;
-      const contrastFactor = 1.45;
+      const contrastFactor = highContrast ? 1.75 : 1.38;
 
       for (let i = 0; i < data.length; i += 4) {
         const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        const contrasted = Math.max(0, Math.min(255, (gray - 128) * contrastFactor + 128));
-        data[i] = contrasted;
-        data[i + 1] = contrasted;
-        data[i + 2] = contrasted;
+        let val = (gray - 128) * contrastFactor + 128;
+        if (highContrast) {
+          val = val > 152 ? 255 : val < 98 ? 0 : val;
+        }
+        val = val < 0 ? 0 : val > 255 ? 255 : val;
+        data[i] = val;
+        data[i + 1] = val;
+        data[i + 2] = val;
         data[i + 3] = 255;
       }
 
@@ -2353,6 +2734,80 @@
         reader.onerror = () => reject(new Error("Failed to read file from disk."));
         reader.readAsDataURL(file);
       });
+    }
+
+    function reconstructLinesFromPdfItems(items) {
+      if (!Array.isArray(items) || items.length === 0) return [];
+
+      const tokens = [];
+      for (const item of items) {
+        const text = (item.str || "").trim();
+        if (!text) continue;
+        const tr = item.transform || [1, 0, 0, 1, 0, 0];
+        const x = tr[4];
+        const y = tr[5];
+        const h = Math.max(8, Math.abs(item.height || tr[3] || 11));
+        const w = Math.max(0, item.width || 0);
+        tokens.push({ text, x, y, w, h });
+      }
+
+      if (tokens.length === 0) return [];
+
+      tokens.sort((a, b) => b.y - a.y || a.x - b.x);
+
+      const rows = [];
+      for (const tok of tokens) {
+        let matched = null;
+        let bestDist = Infinity;
+        for (const row of rows) {
+          const tol = Math.max(4, row.avgH * 0.55);
+          const dist = Math.abs(tok.y - row.avgY);
+          if (dist <= tol && dist < bestDist) {
+            bestDist = dist;
+            matched = row;
+          }
+        }
+        if (matched) {
+          matched.tokens.push(tok);
+          const n = matched.tokens.length;
+          matched.avgY = matched.tokens.reduce((s, t) => s + t.y, 0) / n;
+          matched.avgH = matched.tokens.reduce((s, t) => s + t.h, 0) / n;
+        } else {
+          rows.push({ tokens: [tok], avgY: tok.y, avgH: tok.h });
+        }
+      }
+
+      return rows.map((row) => {
+        row.tokens.sort((a, b) => a.x - b.x);
+        let joined = "";
+        for (let i = 0; i < row.tokens.length; i++) {
+          const t = row.tokens[i];
+          if (i > 0) {
+            const prev = row.tokens[i - 1];
+            const gap = t.x - (prev.x + prev.w);
+            joined += gap > Math.max(10, row.avgH * 0.85) ? "   " : " ";
+          }
+          joined += t.text;
+        }
+        return { text: joined, words: null, pageIndex: null };
+      });
+    }
+
+    async function getOrCreateOcrWorker() {
+      if (cachedOcrWorker) return cachedOcrWorker;
+      const worker = await Tesseract.createWorker("eng", 1, {
+        logger: (m) => {
+          if (typeof activeOcrProgressHandler === "function") {
+            activeOcrProgressHandler(m);
+          }
+        }
+      });
+      await worker.setParameters({
+        tessedit_pageseg_mode: "6",
+        preserve_interword_spaces: "1"
+      });
+      cachedOcrWorker = worker;
+      return worker;
     }
 
     async function handleUpload(file) {
@@ -2385,6 +2840,12 @@
         return;
       }
 
+      // A2: Reset edit mode so uploading a new report never overwrites a previously saved one
+      editingReportId = null;
+      updateEditModeUI();
+      lastProcessedCanvases = [];
+
+      const highContrast = Boolean(document.getElementById("highContrastToggle")?.checked);
       const previewBox = document.getElementById("previewBox");
       previewBox.innerHTML = '<div class="preview-placeholder">Preparing file preview...</div>';
 
@@ -2395,13 +2856,14 @@
           previewBox.innerHTML = `<img src="${dataUrl}" alt="Uploaded report preview" />`;
 
           updateProgress(true, "Enhancing image contrast & resolution...", 10);
-          const processedCanvas = preprocessCanvasForOCR(imgEl);
+          const processedCanvas = preprocessCanvasForOCR(imgEl, highContrast);
           await runOCR([processedCanvas]);
         } else if (isPdf) {
           if (typeof pdfjsLib === "undefined") {
             throw new Error("PDF.js library failed to load (check your internet connection).");
           }
 
+          updateProgress(true, "Inspecting PDF structure...", 8);
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
 
@@ -2409,34 +2871,63 @@
             throw new Error("The PDF file appears empty or unreadable.");
           }
 
+          const firstPage = await pdf.getPage(1);
+          const previewViewport = firstPage.getViewport({ scale: 1.4 });
+          const previewCanvas = document.createElement("canvas");
+          previewCanvas.width = previewViewport.width;
+          previewCanvas.height = previewViewport.height;
+          await firstPage.render({ canvasContext: previewCanvas.getContext("2d"), viewport: previewViewport }).promise;
+          previewBox.innerHTML = "";
+          previewBox.appendChild(previewCanvas);
+
+          // Fast path: try native text extraction from PDF first
+          let digitalLines = [];
+          let totalChars = 0;
+
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            updateProgress(
+              true,
+              `Reading PDF page ${pageNum} of ${pdf.numPages}...`,
+              15 + (pageNum / pdf.numPages) * 40
+            );
+            const page = pageNum === 1 ? firstPage : await pdf.getPage(pageNum);
+            const textContent = await page.getTextContent();
+            const pageRows = reconstructLinesFromPdfItems(textContent.items || []);
+            digitalLines = digitalLines.concat(pageRows);
+            totalChars += pageRows.reduce((s, r) => s + r.text.length, 0);
+          }
+
+          // A4: Also verify that the text layer actually yields >= 1 parsed test before skipping OCR
+          const combinedDigital = cleanOcrText(digitalLines.map((r) => r.text).join("\n")).trim();
+          const parsedDigitalCheck = parseReportText(combinedDigital, digitalLines);
+
+          if (totalChars >= 60 && digitalLines.length >= 3 && parsedDigitalCheck.length > 0) {
+            updateProgress(true, "Fast PDF text extraction complete!", 100);
+            setTimeout(() => updateProgress(false), 350);
+
+            document.getElementById("rawOcrText").value = combinedDigital;
+            processExtractedText(combinedDigital, digitalLines, "Fast PDF Text");
+            return;
+          }
+
+          // Fallback to OCR if PDF is scanned images (or had only watermarks/footers)
           const processedCanvases = [];
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             updateProgress(
               true,
-              `Rendering & enhancing PDF page ${pageNum} of ${pdf.numPages}...`,
-              (pageNum / pdf.numPages) * 18
+              `Scanned PDF detected: preparing page ${pageNum} of ${pdf.numPages} for OCR...`,
+              10 + (pageNum / pdf.numPages) * 15
             );
-            const page = await pdf.getPage(pageNum);
+            const page = pageNum === 1 ? firstPage : await pdf.getPage(pageNum);
             const baseViewport = page.getViewport({ scale: 1.0 });
-            const renderScale = Math.max(2.0, Math.min(3.0, 2200 / baseViewport.width));
+            const renderScale = Math.max(1.8, Math.min(2.4, 1800 / baseViewport.width));
             const viewport = page.getViewport({ scale: renderScale });
 
             const rawCanvas = document.createElement("canvas");
-            const ctx = rawCanvas.getContext("2d");
             rawCanvas.width = viewport.width;
             rawCanvas.height = viewport.height;
-            await page.render({ canvasContext: ctx, viewport }).promise;
-
-            if (pageNum === 1) {
-              previewBox.innerHTML = "";
-              const previewCanvas = document.createElement("canvas");
-              previewCanvas.width = rawCanvas.width;
-              previewCanvas.height = rawCanvas.height;
-              previewCanvas.getContext("2d").drawImage(rawCanvas, 0, 0);
-              previewBox.appendChild(previewCanvas);
-            }
-
-            processedCanvases.push(preprocessCanvasForOCR(rawCanvas));
+            await page.render({ canvasContext: rawCanvas.getContext("2d"), viewport }).promise;
+            processedCanvases.push(preprocessCanvasForOCR(rawCanvas, highContrast));
           }
 
           await runOCR(processedCanvases);
@@ -2453,11 +2944,7 @@
       }
     }
 
-    /**
-     * Reconstructs table rows from Tesseract TSV word bounding boxes by grouping
-     * words with matching Y-coordinates and sorting left-to-right.
-     */
-    function reconstructLinesFromTsv(tsvText) {
+    function reconstructLinesFromTsv(tsvText, pageIndex = null) {
       if (!tsvText || typeof tsvText !== "string") return [];
 
       const lines = tsvText.split(/\r?\n/);
@@ -2490,7 +2977,6 @@
 
       if (words.length === 0) return [];
 
-      // Sort top-to-bottom first
       words.sort((a, b) => a.cy - b.cy || a.left - b.left);
 
       const visualRows = [];
@@ -2521,7 +3007,6 @@
         }
       }
 
-      // Sort each row left-to-right and join into clean column-aware text
       return visualRows.map((row) => {
         row.words.sort((a, b) => a.left - b.left);
         let joined = "";
@@ -2536,7 +3021,8 @@
         }
         return {
           text: joined,
-          words: row.words
+          words: row.words,
+          pageIndex: pageIndex
         };
       });
     }
@@ -2553,26 +3039,40 @@
         return;
       }
 
-      let worker = null;
       try {
+        lastProcessedCanvases = canvases; // I1: keep processed canvases for Source Proof
         const total = canvases.length;
         let combinedText = "";
         let allTsvRows = [];
 
-        updateProgress(true, "Initializing OCR engine...", 20);
-        worker = await Tesseract.createWorker("eng", 1, {});
+        updateProgress(
+          true,
+          cachedOcrWorker ? "Starting cached OCR engine..." : "Loading OCR engine (first time only)...",
+          18
+        );
 
-        await worker.setParameters({
-          tessedit_pageseg_mode: "6",
-          preserve_interword_spaces: "1"
-        });
+        activeOcrProgressHandler = (m) => {
+          if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+            const pct = 25 + m.progress * (68 / total);
+            updateProgress(true, "Reading table layout & text...", pct);
+          }
+        };
+
+        const worker = await getOrCreateOcrWorker();
 
         for (let i = 0; i < total; i++) {
-          const pct = 25 + (i / total) * 70;
-          updateProgress(true, `Reading table layout & text from page ${i + 1} of ${total}...`, pct);
+          const basePct = 25 + (i / total) * 70;
+          activeOcrProgressHandler = (m) => {
+            if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+              const pagePct = basePct + m.progress * (70 / total);
+              updateProgress(true, `Reading page ${i + 1} of ${total}...`, pagePct);
+            }
+          };
+
+          updateProgress(true, `Reading page ${i + 1} of ${total}...`, basePct);
           const result = await worker.recognize(canvases[i], {}, { text: true, tsv: true });
           const pageTsv = result?.data?.tsv || "";
-          const reconstructed = reconstructLinesFromTsv(pageTsv);
+          const reconstructed = reconstructLinesFromTsv(pageTsv, i);
 
           if (reconstructed.length > 0) {
             allTsvRows = allTsvRows.concat(reconstructed);
@@ -2582,14 +3082,22 @@
           }
         }
 
+        activeOcrProgressHandler = null;
         updateProgress(true, "Cleaning and parsing extracted text...", 100);
-        setTimeout(() => updateProgress(false), 550);
+        setTimeout(() => updateProgress(false), 450);
 
         const cleanedText = cleanOcrText(combinedText).trim();
         document.getElementById("rawOcrText").value = cleanedText;
-        processExtractedText(cleanedText, allTsvRows.length > 0 ? allTsvRows : null);
+        processExtractedText(cleanedText, allTsvRows.length > 0 ? allTsvRows : null, "OCR");
       } catch (err) {
         console.error("Tesseract OCR Error:", err);
+        activeOcrProgressHandler = null;
+        if (cachedOcrWorker) {
+          try {
+            await cachedOcrWorker.terminate();
+          } catch (_) {}
+          cachedOcrWorker = null;
+        }
         updateProgress(false);
         showAlert(
           "statusAlert",
@@ -2597,32 +3105,26 @@
           "error",
           true
         );
-      } finally {
-        if (worker) {
-          try {
-            await worker.terminate();
-          } catch (_) {
-            // Ignore cleanup errors
-          }
-        }
       }
     }
 
     function cleanOcrText(rawText) {
       if (!rawText || typeof rawText !== "string") return "";
+      // A1: Use \u0001 placeholder (never stripped by [|¦_=]) so <= and >= remain intact
       return rawText
+        .replace(/([<>])=/g, "$1\u0001")
         .replace(/[|¦_=]/g, " ")
+        .replace(/\u0001/g, "=")
         .replace(/[–—−~]/g, "-")
         .replace(/([A-Za-z0-9\)]):(\S)/g, "$1: $2")
         .replace(/\b[\dOo.,]+\b/g, (token) => (/\d/.test(token) ? token.replace(/[Oo]/g, "0") : token));
     }
 
-    function processExtractedText(text, tsvLines = null) {
+    function processExtractedText(text, tsvLines = null, modeLabel = "Text") {
       const cleaned = cleanOcrText(text);
       const parsed = parseReportText(cleaned, tsvLines);
       currentRows = parsed;
 
-      // Auto-detect report date if present in text and ask user to confirm
       const detectedDate = detectReportDate(cleaned);
       if (detectedDate) {
         document.getElementById("reportDateInput").value = detectedDate;
@@ -2634,20 +3136,26 @@
       }
       updateDateConfirmUI();
 
+      // B6: Visible warning if duplicate tests were ignored
+      const dupList = Array.isArray(parsed.duplicates) && parsed.duplicates.length > 0
+        ? parsed.duplicates.map((d) => `Duplicate ${d} ignored`).join("; ")
+        : "";
+
       if (parsed.length === 0) {
         showAlert(
           "statusAlert",
-          "Zero recognized lab tests were detected. You can check the raw text box or choose a next step:",
+          "Zero recognized lab tests were detected. You can inspect/edit the raw text box or choose a next step:",
           "warn",
           true
         );
       } else {
         const lowConfCount = parsed.filter((r) => typeof r.confidence === "number" && r.confidence < 75).length;
         const extraNote = lowConfCount > 0 ? ` (${lowConfCount} reading(s) have lower OCR confidence and are highlighted.)` : "";
+        const dupNote = dupList ? ` Warning: ${dupList}.` : "";
         showAlert(
           "statusAlert",
-          `Detected ${parsed.length} lab test(s).${extraNote} Please verify values and the report date before saving.`,
-          lowConfCount > 0 ? "warn" : "success",
+          `[${modeLabel}] Detected ${parsed.length} lab test(s).${extraNote}${dupNote} Please verify values and report date before saving.`,
+          lowConfCount > 0 || dupList ? "warn" : "success",
           false
         );
       }
@@ -2668,16 +3176,20 @@
         );
         return;
       }
-      processExtractedText(rawText, null);
+      lastProcessedCanvases = [];
+      processExtractedText(rawText, null, "Manual Re-parse");
     }
 
-    /**
-     * Normalizes test aliases with strict priority checks:
-     * 1. Ignore Non-HDL / Ratio lines
-     * 2. Check HbA1c / A1c / Glycated BEFORE Hemoglobin
-     * 3. Separate Free vs Total T3 and Free vs Total T4
-     * 4. Separate Direct vs Total Bilirubin
-     */
+    function copyRawText() {
+      const raw = document.getElementById("rawOcrText").value || "";
+      if (!raw.trim()) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(() => {
+          showAlert("statusAlert", "Raw extracted text copied to clipboard.", "info", false);
+        });
+      }
+    }
+
     function normalizeTestName(rawName) {
       if (!rawName || typeof rawName !== "string") return null;
 
@@ -2696,26 +3208,23 @@
 
       if (!cleaned) return null;
 
-      // Priority 1: Check HbA1c / glycated / glycosylated BEFORE generic Hemoglobin
-      if (/\b(hb\s*a1c|hba1c|a1c|glycated|glycosylated)\b/i.test(cleaned)) {
+      if (/\b(hb\s*a1c|hba1c|a\s*1\s*c|glycated|glycosylated)\b/i.test(cleaned)) {
         return "HbA1c";
       }
 
-      // Priority 2: Separate Free T3 / Total T3 and Free T4 / Total T4
-      if (/\b(free\s*t3|ft3|f\s*t3|free\s*triiodothyronine)\b/i.test(cleaned)) {
+      if (/\b(free\s*t\s*3|ft\s*3|f\s*t\s*3|free\s*triiodothyronine)\b/i.test(cleaned)) {
         return "Free T3";
       }
-      if (/\b(total\s*t3|tt3|triiodothyronine|t3)\b/i.test(cleaned)) {
+      if (/\b(total\s*t\s*3|tt\s*3|triiodothyronine|t\s*3)\b/i.test(cleaned)) {
         return "Total T3";
       }
-      if (/\b(free\s*t4|ft4|f\s*t4|free\s*thyroxine)\b/i.test(cleaned)) {
+      if (/\b(free\s*t\s*4|ft\s*4|f\s*t\s*4|free\s*thyroxine)\b/i.test(cleaned)) {
         return "Free T4";
       }
-      if (/\b(total\s*t4|tt4|thyroxine|t4)\b/i.test(cleaned)) {
+      if (/\b(total\s*t\s*4|tt\s*4|thyroxine|t\s*4)\b/i.test(cleaned)) {
         return "Total T4";
       }
 
-      // Priority 3: Separate Direct vs Total Bilirubin
       if (/\b(direct\s*bilirubin|bilirubin\s*direct|conjugated\s*bilirubin)\b/i.test(cleaned)) {
         return "Direct Bilirubin";
       }
@@ -2723,16 +3232,15 @@
         return "Total Bilirubin";
       }
 
+      // Whole cleaned name exact match (allows short aliases like k, na, alt, ast, tg, plt, bun, creat, hb, mch, mcv)
       if (TEST_ALIASES[cleaned]) {
         return TEST_ALIASES[cleaned];
       }
 
-      const sortedAliases = Object.keys(TEST_ALIASES).sort((a, b) => b.length - a.length);
-      for (const alias of sortedAliases) {
-        const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const regex = new RegExp(`\\b${escaped}\\b`, "i");
-        if (regex.test(cleaned)) {
-          return TEST_ALIASES[alias];
+      // B7: Regex fallback loop skips very short exact-only aliases
+      for (const entry of ALIAS_REGEX_LIST) {
+        if (entry.regex.test(cleaned)) {
+          return entry.canonical;
         }
       }
 
@@ -2743,7 +3251,7 @@
       if (!text) return "";
 
       const knownUnitRegex =
-        /(?:million\/cumm|cells\/cumm|lakhs\/cumm|thousand\/cumm|x?10\^?\d\/[A-Za-z]+|uIU\/mL|mIU\/mL|mIU\/L|mEq\/L|IU\/L|U\/L|ng\/mL|ng\/dL|pg\/mL|ug\/dL|µg\/dL|mg\/dL|gm\/dL|g\/dL|gm%|g%|mmol\/L|\/cumm|\/uL|\/mm3|fL|pg|%)/i;
+        /(?:million\/cumm|cells\/cumm|lakhs\/cumm|thousand\/cumm|x?10\^?\d\/[A-Za-z]+|uIU\/mL|mIU\/mL|mIU\/L|mEq\/L|IU\/L|U\/L|ng\/mL|ng\/dL|pg\/mL|ug\/dL|µg\/dL|umol\/L|µmol\/L|mg\/dL|gm\/dL|g\/dL|g\/L|gm%|g%|mmol\/L|\/cumm|\/uL|\/mm3|fL|pg|%)/i;
       const knownMatch = text.match(knownUnitRegex);
       if (knownMatch) {
         return knownMatch[0];
@@ -2771,59 +3279,112 @@
       return methodMatch ? methodMatch[1].toUpperCase() : "";
     }
 
-    function findValueWordConfidence(words, rawValueStr) {
-      if (!Array.isArray(words) || words.length === 0 || !rawValueStr) return null;
-      const normTarget = rawValueStr.replace(/,/g, "").trim();
+    // B2 + I1: Exact equality on first matching word, returning both confidence and bounding box
+    function findValueWordMatch(words, rawValueStr) {
+      if (!Array.isArray(words) || words.length === 0 || !rawValueStr) {
+        return { confidence: null, bbox: null };
+      }
+      const normTarget = cleanOcrText(rawValueStr).replace(/,/g, "").trim();
 
-      const matches = words.filter((w) => {
+      const match = words.find((w) => {
         const cleanedWord = cleanOcrText(w.text).replace(/[,:;()]/g, "").trim();
-        return cleanedWord === normTarget || cleanedWord.includes(normTarget);
+        return cleanedWord === normTarget;
       });
 
-      const validConfs = matches.map((m) => m.conf).filter((c) => typeof c === "number" && c >= 0);
-      if (validConfs.length === 0) return null;
-      return Math.round(validConfs.reduce((a, b) => a + b, 0) / validConfs.length);
+      if (!match) {
+        return { confidence: null, bbox: null };
+      }
+
+      return {
+        confidence: typeof match.conf === "number" && match.conf >= 0 ? match.conf : null,
+        bbox: {
+          left: match.left,
+          top: match.top,
+          width: match.width,
+          height: match.height
+        }
+      };
+    }
+
+    // Kept for backwards compatibility if called directly
+    function findValueWordConfidence(words, rawValueStr) {
+      return findValueWordMatch(words, rawValueStr).confidence;
+    }
+
+    function rejoinSplitOcrTokens(text) {
+      return text
+        .replace(/\b(Vitamin\s*B)\s+(12)\b/gi, "$1$2")
+        .replace(/\b(Vit\.?\s*B)\s+(12)\b/gi, "$1$2")
+        .replace(/\b(B)\s+(12)\b/gi, "$1$2")
+        .replace(/\b(Free\s*T|Total\s*T|FT|TT|T)\s+([34])\b/gi, "$1$2")
+        .replace(/\b(Hb\s*A|A)\s+(1c)\b/gi, "$1$2")
+        .replace(/\b(25)\s*-?\s*(OH)\b/gi, "$1-$2");
     }
 
     function parseReportText(cleanedText, tsvLineObjects = null) {
-      if (!cleanedText || typeof cleanedText !== "string") return [];
+      if (!cleanedText || typeof cleanedText !== "string") {
+        const empty = [];
+        empty.duplicates = [];
+        return empty;
+      }
 
       const rowSources = Array.isArray(tsvLineObjects) && tsvLineObjects.length > 0
-        ? tsvLineObjects.map((obj) => ({ text: cleanOcrText(obj.text), words: obj.words }))
-        : cleanedText.split(/\r?\n/).map((line) => ({ text: line, words: null }));
+        ? tsvLineObjects.map((obj) => ({
+            text: cleanOcrText(obj.text),
+            words: obj.words || null,
+            pageIndex: typeof obj.pageIndex === "number" ? obj.pageIndex : null
+          }))
+        : cleanedText.split(/\r?\n/).map((line) => ({ text: line, words: null, pageIndex: null }));
 
       const results = [];
       const seenTests = new Set();
+      const duplicates = [];
 
       for (const source of rowSources) {
-        let line = source.text.replace(/\t+/g, " ").replace(/\s+/g, " ").trim();
-        if (!line || line.length < 4) continue;
+        // B5: Preserve 3+ space column gaps first
+        let rawColLine = source.text.replace(/\t+/g, "   ").trim();
+        if (!rawColLine || rawColLine.length < 4) continue;
 
-        if (/^(test|investigation|parameter)\b.*\b(value|result|unit|range)\b/i.test(line)) {
+        rawColLine = rawColLine.replace(/^(\d+[\.\)]\s*|[\-\*\u2022]\s*)/, "");
+        rawColLine = rejoinSplitOcrTokens(rawColLine);
+
+        const collapsedLine = rawColLine.replace(/\s+/g, " ").trim();
+        if (/^(test|investigation|parameter)\b.*\b(value|result|unit|range)\b/i.test(collapsedLine)) {
           continue;
         }
 
-        line = line.replace(/^(\d+[\.\)]\s*|[\-\*\u2022]\s*)/, "");
+        let rawTestName = "";
+        let rawValueStr = "";
+        let remainder = "";
 
-        const lineMatch = line.match(
-          /^([A-Za-z0-9][A-Za-z0-9\s\.\-\/\(\),%+]{1,58}?)\s*(?::|\s)\s*(\d[\d,]*(?:\.\d+)?)(?!\s*-?\s*OH\b)\s*(.*)$/i
-        );
-        if (!lineMatch) continue;
+        // B5: Try splitting on 3+ spaces into columns (name | value | unit | range)
+        const cols = rawColLine.split(/\s{3,}/).map((c) => c.trim()).filter(Boolean);
+        if (cols.length >= 2 && /^\d[\d,]*(?:\.\d+)?$/.test(cols[1])) {
+          rawTestName = cols[0];
+          rawValueStr = cols[1];
+          remainder = cols.slice(2).join(" ");
+        } else {
+          // Fallback to regex on single-space collapsed line
+          const lineMatch = collapsedLine.match(
+            /^([A-Za-z0-9][A-Za-z0-9\s\.\-\/\(\),%+]{1,58}?)\s*(?::|\s)\s*(\d[\d,]*(?:\.\d+)?)(?!\s*-?\s*OH\b)\s*(.*)$/i
+          );
+          if (!lineMatch) continue;
+          rawTestName = lineMatch[1].trim();
+          rawValueStr = lineMatch[2];
+          remainder = (lineMatch[3] || "").trim();
+        }
 
-        const rawTestName = lineMatch[1].trim();
         const canonicalName = normalizeTestName(rawTestName);
         if (!canonicalName) continue;
 
-        const rawValueStr = lineMatch[2];
         const numericValue = parseFloat(rawValueStr.replace(/,/g, ""));
         if (Number.isNaN(numericValue)) continue;
 
-        let remainder = (lineMatch[3] || "").trim();
         remainder = remainder.replace(/^(H|L|High|Low|\*)\b\s*/i, "").trim();
 
         let rangeText = "";
         let unit = "";
-        const method = extractLabMethod(line);
+        const method = extractLabMethod(collapsedLine);
 
         const minMaxRegex = /\(?\s*(\d[\d,]*(?:\.\d+)?)\s*-\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/;
         const boundRegex = /\(?\s*(<=|>=|<|>|up\s*to|upto|less\s*than|more\s*than)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/i;
@@ -2854,29 +3415,40 @@
           unit = extractCleanUnit(remainder);
         }
 
-        const confidence = findValueWordConfidence(source.words, rawValueStr);
+        const wordMatch = findValueWordMatch(source.words, rawValueStr);
 
-        if (!seenTests.has(canonicalName)) {
-          seenTests.add(canonicalName);
-          results.push({
-            test: canonicalName,
-            value: numericValue,
-            unit: unit,
-            rangeText: rangeText,
-            method: method,
-            confidence: confidence
-          });
+        if (seenTests.has(canonicalName)) {
+          if (!duplicates.includes(canonicalName)) {
+            duplicates.push(canonicalName);
+          }
+          continue;
         }
+
+        seenTests.add(canonicalName);
+        results.push({
+          test: canonicalName,
+          value: numericValue,
+          unit: unit,
+          rangeText: rangeText,
+          method: method,
+          confidence: wordMatch.confidence,
+          bbox: wordMatch.bbox,
+          pageIndex: wordMatch.bbox ? source.pageIndex : null,
+          verified: false // B4: OCR/text-parsed rows start unverified
+        });
       }
 
+      results.duplicates = duplicates;
       return results;
     }
 
-    function validateRowInputs(row) {
+    function validateRowInputs(row, badNumericInput = false) {
       let valueError = "";
       let rangeError = "";
 
-      if (row.value !== "" && row.value !== null && row.value !== undefined) {
+      if (badNumericInput) {
+        valueError = "Enter a valid number";
+      } else if (row.value !== "" && row.value !== null && row.value !== undefined) {
         const num = parseFloat(row.value);
         if (Number.isNaN(num)) {
           valueError = "Enter a valid number";
@@ -2899,7 +3471,7 @@
             rangeError = "Min cannot exceed max";
           }
         } else if (!upper && !lower) {
-          rangeError = "Use e.g. 13.0 - 17.0 or < 200";
+          rangeError = "Use e.g. 13.0 - 17.0 or <= 200";
         }
       }
 
@@ -2920,13 +3492,13 @@
         };
       }
 
-      const upper = text.match(/^\(?\s*(<=|<|less\s*than|up\s*to|upto)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/i);
+      const upper = text.match(/^\(?\s*(<=|<|less\s*than|up\s*to|upto)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?$/i);
       if (upper) {
         const max = parseFloat(upper[2].replace(/,/g, ""));
         return { min: null, max: Number.isNaN(max) ? null : max };
       }
 
-      const lower = text.match(/^\(?\s*(>=|>|more\s*than)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/i);
+      const lower = text.match(/^\(?\s*(>=|>|more\s*than)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?$/i);
       if (lower) {
         const min = parseFloat(lower[2].replace(/,/g, ""));
         return { min: Number.isNaN(min) ? null : min, max: null };
@@ -2935,8 +3507,9 @@
       return { min: null, max: null };
     }
 
-    function evaluateStatus(value, rangeText) {
-      const validation = validateRowInputs({ value, rangeText });
+    // B9: Strictly enforces <=, >=, <, >, up to, and min - max boundary semantics
+    function evaluateStatus(value, rangeText, badNumericInput = false) {
+      const validation = validateRowInputs({ value, rangeText }, badNumericInput);
       if (validation.valueError) {
         return { code: "invalid", label: "⚠ Invalid value", css: "status-above" };
       }
@@ -2951,7 +3524,7 @@
 
       const text = cleanOcrText(rangeText).trim();
 
-      const minMax = text.match(/\(?\s*(\d[\d,]*(?:\.\d+)?)\s*-\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/);
+      const minMax = text.match(/^\(?\s*(\d[\d,]*(?:\.\d+)?)\s*-\s*(\d[\d,]*(?:\.\d+)?)\s*\)?$/);
       if (minMax) {
         const min = parseFloat(minMax[1].replace(/,/g, ""));
         const max = parseFloat(minMax[2].replace(/,/g, ""));
@@ -2966,7 +3539,7 @@
         }
       }
 
-      const upper = text.match(/^\(?\s*(<=|<|less\s*than|up\s*to|upto)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/i);
+      const upper = text.match(/^\(?\s*(<=|<|less\s*than|up\s*to|upto)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?$/i);
       if (upper) {
         const op = upper[1].toLowerCase();
         const max = parseFloat(upper[2].replace(/,/g, ""));
@@ -2979,7 +3552,7 @@
         }
       }
 
-      const lower = text.match(/^\(?\s*(>=|>|more\s*than)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?/i);
+      const lower = text.match(/^\(?\s*(>=|>|more\s*than)\s*(\d[\d,]*(?:\.\d+)?)\s*\)?$/i);
       if (lower) {
         const op = lower[1].toLowerCase();
         const min = parseFloat(lower[2].replace(/,/g, ""));
@@ -2995,17 +3568,112 @@
       return { code: "missing", label: "— No range printed", css: "status-missing" };
     }
 
-    function getConfidenceBadgeHtml(conf) {
-      if (typeof conf !== "number" || Number.isNaN(conf)) {
-        return `<span class="status-pill status-missing">— Manual / Text</span>`;
+    // I2: Neutral horizontal range ruler (teal zone + dark pin, no red/green)
+    function buildRangeRulerHtml(row) {
+      const num = parseFloat(row.value);
+      if (row._badInput || Number.isNaN(num) || !row.rangeText || !row.rangeText.trim()) {
+        return "";
       }
-      if (conf >= 80) {
-        return `<span class="status-pill status-within">✓ High (${conf}%)</span>`;
+      const validation = validateRowInputs(row, Boolean(row._badInput));
+      if (validation.valueError || validation.rangeError) return "";
+
+      const bounds = parseRangeBounds(row.rangeText);
+      if (bounds.min === null && bounds.max === null) return "";
+
+      let axisMin;
+      let axisMax;
+      let zoneLeftPct = 0;
+      let zoneWidthPct = 0;
+
+      if (bounds.min !== null && bounds.max !== null) {
+        const span = Math.max(bounds.max - bounds.min, Math.abs(bounds.max) * 0.25, 1);
+        axisMin = Math.min(bounds.min - span * 0.45, num - span * 0.15);
+        axisMax = Math.max(bounds.max + span * 0.45, num + span * 0.15);
+        const total = Math.max(axisMax - axisMin, 0.0001);
+        zoneLeftPct = ((bounds.min - axisMin) / total) * 100;
+        zoneWidthPct = ((bounds.max - bounds.min) / total) * 100;
+      } else if (bounds.max !== null) {
+        // One-sided upper bound (<= max, < max, up to max)
+        const base = Math.max(bounds.max, num, 1);
+        axisMin = 0;
+        axisMax = Math.max(bounds.max * 1.45, num * 1.15, base * 1.2);
+        const total = Math.max(axisMax - axisMin, 0.0001);
+        zoneLeftPct = 0;
+        zoneWidthPct = ((bounds.max - axisMin) / total) * 100;
+      } else {
+        // One-sided lower bound (>= min, > min)
+        const base = Math.max(bounds.min, num, 1);
+        axisMin = Math.max(0, Math.min(bounds.min * 0.4, num * 0.8));
+        axisMax = Math.max(bounds.min * 1.75, num * 1.2, base * 1.3);
+        const total = Math.max(axisMax - axisMin, 0.0001);
+        zoneLeftPct = ((bounds.min - axisMin) / total) * 100;
+        zoneWidthPct = 100 - zoneLeftPct;
       }
-      if (conf >= 60) {
-        return `<span class="status-pill status-below">⚠ Check (${conf}%)</span>`;
+
+      const totalAxis = Math.max(axisMax - axisMin, 0.0001);
+      const rawPinPct = ((num - axisMin) / totalAxis) * 100;
+      const pinPct = Math.max(3, Math.min(97, rawPinPct));
+      zoneLeftPct = Math.max(0, Math.min(100, zoneLeftPct));
+      zoneWidthPct = Math.max(2, Math.min(100 - zoneLeftPct, zoneWidthPct));
+
+      const ariaDesc = `Range ruler for ${row.test}: value ${num}${row.unit ? " " + row.unit : ""}, lab range ${row.rangeText}`;
+
+      return `
+        <div class="range-ruler-wrap" role="img" aria-label="${escapeHtml(ariaDesc)}" title="${escapeHtml(ariaDesc)}">
+          <div class="range-ruler-track">
+            <div class="range-ruler-zone" style="left:${zoneLeftPct.toFixed(1)}%;width:${zoneWidthPct.toFixed(1)}%;"></div>
+            <div class="range-ruler-pin" style="left:${pinPct.toFixed(1)}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // B4: Shows Verified / Unverified status + OCR confidence + per-row Verify button
+    function getVerificationCellHtml(row, index) {
+      const verifiedBadge = row.verified
+        ? `<span class="status-pill status-within">✓ Verified by you</span>`
+        : `<span class="status-pill status-below">⚠ Unverified</span>`;
+
+      let confMeta = "";
+      if (typeof row.confidence === "number" && !Number.isNaN(row.confidence)) {
+        confMeta = `<span class="ocr-meta">OCR: ${row.confidence}%${row.confidence < 75 ? " (check)" : ""}</span>`;
       }
-      return `<span class="status-pill status-above">⚠ Low OCR (${conf}%)</span>`;
+
+      const verifyBtn = !row.verified
+        ? `<button type="button" class="btn btn-xs btn-soft no-print" onclick="verifyRow(${index})">Verify</button>`
+        : "";
+
+      return `<div class="conf-stack">${verifiedBadge}${confMeta}${verifyBtn}</div>`;
+    }
+
+    function updateSummaryStrip() {
+      const strip = document.getElementById("summaryStrip");
+      if (!currentRows || currentRows.length === 0) {
+        strip.classList.remove("visible");
+        strip.innerHTML = "";
+        return;
+      }
+
+      let within = 0;
+      let outside = 0;
+      let unverified = 0;
+
+      currentRows.forEach((row) => {
+        const st = evaluateStatus(row.value, row.rangeText, Boolean(row._badInput));
+        if (st.code === "within") within++;
+        else if (st.code === "below" || st.code === "above") outside++;
+        if (!row.verified || st.code === "invalid") {
+          unverified++;
+        }
+      });
+
+      strip.innerHTML = `
+        <span class="summary-chip">Total Tests: ${currentRows.length}</span>
+        <span class="summary-chip within">✓ Within Lab Range: ${within}</span>
+        <span class="summary-chip outside">↕ Outside Lab Range: ${outside}</span>
+        ${unverified > 0 ? `<span class="summary-chip review">⚠ Needs Verification: ${unverified}</span>` : `<span class="summary-chip within">✓ All Verified</span>`}
+      `;
+      strip.classList.add("visible");
     }
 
     function renderTable() {
@@ -3019,16 +3687,18 @@
             </td>
           </tr>
         `;
+        updateSummaryStrip();
         return;
       }
 
       tbody.innerHTML = "";
 
       currentRows.forEach((row, index) => {
-        const status = evaluateStatus(row.value, row.rangeText);
-        const validation = validateRowInputs(row);
-        const isLowOcr = typeof row.confidence === "number" && row.confidence < 75;
+        const status = evaluateStatus(row.value, row.rangeText, Boolean(row._badInput));
+        const validation = validateRowInputs(row, Boolean(row._badInput));
+        const isLowOcr = !row.verified && typeof row.confidence === "number" && row.confidence < 75;
         const tr = document.createElement("tr");
+        tr.id = `resultRow_${index}`;
         tr.dataset.rowIndex = String(index);
         if (isLowOcr) {
           tr.className = "ocr-uncertain-row";
@@ -3042,6 +3712,15 @@
             ? `<option value="${escapeHtml(row.test)}" selected>${escapeHtml(row.test)}</option>`
             : "";
 
+        const hasSourceBox =
+          Boolean(row.bbox) &&
+          typeof row.pageIndex === "number" &&
+          Boolean(lastProcessedCanvases[row.pageIndex]);
+
+        const sourceBtnHtml = hasSourceBox
+          ? `<button type="button" class="btn btn-sm btn-soft" onclick="openSourceProof(${index})">🔍 Source</button>`
+          : "";
+
         tr.innerHTML = `
           <td>
             <select class="table-input" aria-label="Test name" onchange="updateRowField(${index}, 'test', this.value)">
@@ -3049,11 +3728,11 @@
             </select>
           </td>
           <td>
-            <input id="valueInput_${index}" type="number" min="0" step="any"
+            <input id="valueInput_${index}" type="number" min="0" step="any" inputmode="decimal"
               class="table-input value-input ${validation.valueError ? "cell-error" : isLowOcr ? "value-uncertain" : ""}"
               aria-label="Value"
               value="${escapeHtml(String(row.value))}"
-              oninput="updateRowField(${index}, 'value', this.value)" />
+              oninput="updateRowField(${index}, 'value', this.value, this)" />
             <span id="valueHint_${index}" class="cell-hint">${escapeHtml(validation.valueError)}</span>
           </td>
           <td>
@@ -3075,27 +3754,57 @@
               oninput="updateRowField(${index}, 'method', this.value)" />
           </td>
           <td>
-            <span id="confCell_${index}">${getConfidenceBadgeHtml(row.confidence)}</span>
+            <span id="confCell_${index}">${getVerificationCellHtml(row, index)}</span>
           </td>
           <td>
             <span id="statusPill_${index}" class="status-pill ${status.css}">${escapeHtml(status.label)}</span>
+            <div id="rangeRuler_${index}">${buildRangeRulerHtml(row)}</div>
           </td>
           <td class="no-print">
-            <button type="button" class="btn btn-sm btn-danger" onclick="removeRow(${index})">Remove</button>
+            <div class="btn-row">
+              ${sourceBtnHtml}
+              <button type="button" class="btn btn-sm btn-danger" onclick="removeRow(${index})">Remove</button>
+            </div>
           </td>
         `;
 
         tbody.appendChild(tr);
       });
+
+      updateSummaryStrip();
     }
 
-    function updateRowField(index, field, value) {
+    function verifyRow(index) {
+      if (!currentRows[index]) return;
+      currentRows[index].verified = true;
+      const tr = document.getElementById(`resultRow_${index}`);
+      if (tr) tr.classList.remove("ocr-uncertain-row");
+      const valueInput = document.getElementById(`valueInput_${index}`);
+      if (valueInput) valueInput.classList.remove("value-uncertain");
+      const confCell = document.getElementById(`confCell_${index}`);
+      if (confCell) confCell.innerHTML = getVerificationCellHtml(currentRows[index], index);
+      updateSummaryStrip();
+    }
+
+    function markAllVerified() {
+      if (!currentRows || currentRows.length === 0) return;
+      currentRows.forEach((r) => {
+        r.verified = true;
+      });
+      renderTable();
+    }
+
+    function updateRowField(index, field, value, inputEl = null) {
       if (!currentRows[index]) return;
 
+      // B4: Editing any field marks row verified
+      currentRows[index].verified = true;
+
       if (field === "value") {
-        // Once user manually verifies/edits a low-confidence OCR value, clear uncertain styling
         currentRows[index].confidence = null;
-        if (value === "") {
+        const badInput = Boolean(inputEl && inputEl.validity && inputEl.validity.badInput);
+        currentRows[index]._badInput = badInput;
+        if (badInput || value === "") {
           currentRows[index].value = "";
         } else {
           const parsed = parseFloat(value);
@@ -3105,7 +3814,12 @@
         currentRows[index][field] = value;
       }
 
-      const validation = validateRowInputs(currentRows[index]);
+      const validation = validateRowInputs(currentRows[index], Boolean(currentRows[index]._badInput));
+
+      const tr = document.getElementById(`resultRow_${index}`);
+      if (tr) {
+        tr.classList.remove("ocr-uncertain-row");
+      }
 
       const valueInput = document.getElementById(`valueInput_${index}`);
       const valueHint = document.getElementById(`valueHint_${index}`);
@@ -3116,8 +3830,8 @@
       }
 
       const confCell = document.getElementById(`confCell_${index}`);
-      if (confCell && field === "value") {
-        confCell.innerHTML = getConfidenceBadgeHtml(currentRows[index].confidence);
+      if (confCell) {
+        confCell.innerHTML = getVerificationCellHtml(currentRows[index], index);
       }
 
       const rangeInput = document.getElementById(`rangeInput_${index}`);
@@ -3129,11 +3843,21 @@
 
       const pill = document.getElementById(`statusPill_${index}`);
       if (pill) {
-        const status = evaluateStatus(currentRows[index].value, currentRows[index].rangeText);
+        const status = evaluateStatus(
+          currentRows[index].value,
+          currentRows[index].rangeText,
+          Boolean(currentRows[index]._badInput)
+        );
         pill.className = `status-pill ${status.css}`;
         pill.textContent = status.label;
       }
 
+      const rulerEl = document.getElementById(`rangeRuler_${index}`);
+      if (rulerEl) {
+        rulerEl.innerHTML = buildRangeRulerHtml(currentRows[index]);
+      }
+
+      updateSummaryStrip();
       renderExplanations();
       generateDoctorQuestions();
     }
@@ -3145,7 +3869,10 @@
         unit: "g/dL",
         rangeText: "",
         method: "",
-        confidence: null
+        confidence: null,
+        bbox: null,
+        pageIndex: null,
+        verified: true // B4: Manually added rows start verified
       });
       renderTable();
       renderExplanations();
@@ -3168,15 +3895,16 @@
 
     function renderExplanations() {
       const container = document.getElementById("explanationsContainer");
-      const uniqueTests = Array.from(new Set(currentRows.map((r) => r.test).filter(Boolean)));
+      hideAlert("explainAlert");
+      renderedExplainTests = Array.from(new Set(currentRows.map((r) => r.test).filter(Boolean)));
 
-      if (uniqueTests.length === 0) {
+      if (renderedExplainTests.length === 0) {
         container.innerHTML = `<div class="empty-state">Detected tests will show plain-language explanations here.</div>`;
         return;
       }
 
       container.innerHTML = "";
-      uniqueTests.forEach((testName) => {
+      renderedExplainTests.forEach((testName, idx) => {
         const info = TEST_EXPLANATIONS[testName];
         const description = info
           ? info[currentLang]
@@ -3187,36 +3915,63 @@
         const card = document.createElement("div");
         card.className = "explain-card";
         card.innerHTML = `
-          <h4>${escapeHtml(testName)}</h4>
-          <p>${escapeHtml(description)}</p>
+          <div>
+            <div class="explain-card-top">
+              <h4>${escapeHtml(testName)}</h4>
+              <button type="button" class="btn btn-xs btn-soft no-print" onclick="speakExplanation(${idx})" aria-label="Listen to explanation for ${escapeHtml(testName)}">
+                🔊 Listen
+              </button>
+            </div>
+            <p>${escapeHtml(description)}</p>
+          </div>
         `;
         container.appendChild(card);
       });
     }
 
-    function generateDoctorQuestions() {
-      const listEl = document.getElementById("questionsList");
-      const notesBox = document.getElementById("patientNotesSummary");
-      const rawNotes = (document.getElementById("patientNotesInput").value || "").trim();
-      const notesValidation = rawNotes ? validatePatientNotes(rawNotes) : { valid: false };
-      const usableNotes = notesValidation.valid ? notesValidation.text : "";
+    // I6: Speak explanation card using speechSynthesis
+    function speakExplanation(idx) {
+      hideAlert("explainAlert");
+      const testName = renderedExplainTests[idx];
+      if (!testName) return;
 
-      if (usableNotes) {
-        const badgeText = isNotesConfirmed ? "Confirmed" : "Unconfirmed draft";
-        notesBox.style.display = "block";
-        notesBox.innerHTML = `<strong>What I want to share with my doctor (${badgeText}):</strong><span>${escapeHtml(usableNotes)}</span>`;
-      } else {
-        notesBox.style.display = "none";
-        notesBox.innerHTML = "";
+      if (!("speechSynthesis" in window)) {
+        showAlert("explainAlert", "Audio playback is not supported in this browser.", "warn", false);
+        return;
       }
 
+      const info = TEST_EXPLANATIONS[testName];
+      const description = info
+        ? info[currentLang]
+        : currentLang === "hi"
+        ? "इस परीक्षण का सरल विवरण उपलब्ध नहीं है। कृपया अपने डॉक्टर से पूछें।"
+        : "Plain-language explanation is not in the built-in dictionary. Please ask your doctor.";
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(`${testName}. ${description}`);
+      utterance.lang = currentLang === "hi" ? "hi-IN" : "en-IN";
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function getValidatedUsableNotes() {
+      const rawNotes = (document.getElementById("patientNotesInput").value || "").trim();
+      const notesValidation = rawNotes ? validatePatientNotes(rawNotes) : { valid: false };
+      return notesValidation.valid ? notesValidation.text : "";
+    }
+
+    function getDoctorQuestionsArray() {
+      const usableNotes = getValidatedUsableNotes();
       const validTests = currentRows.filter(
-        (r) => r.test && r.value !== "" && !validateRowInputs(r).valueError && !Number.isNaN(parseFloat(r.value))
+        (r) =>
+          r.test &&
+          r.value !== "" &&
+          !validateRowInputs(r, Boolean(r._badInput)).valueError &&
+          !Number.isNaN(parseFloat(r.value))
       );
 
       if (validTests.length === 0 && !usableNotes) {
-        listEl.innerHTML = `<li class="empty-state" style="list-style: none;">Questions will appear here once tests are loaded or notes are confirmed.</li>`;
-        return;
+        return [];
       }
 
       const questions = [];
@@ -3258,20 +4013,39 @@
         }
       }
 
+      return questions;
+    }
+
+    function generateDoctorQuestions() {
+      const listEl = document.getElementById("questionsList");
+      const notesBox = document.getElementById("patientNotesSummary");
+      const usableNotes = getValidatedUsableNotes();
+
+      if (usableNotes) {
+        const badgeText = isNotesConfirmed ? "Confirmed" : "Unconfirmed draft";
+        notesBox.style.display = "block";
+        notesBox.innerHTML = `<strong>What I want to share with my doctor (${badgeText}):</strong><span>${escapeHtml(usableNotes)}</span>`;
+      } else {
+        notesBox.style.display = "none";
+        notesBox.innerHTML = "";
+      }
+
+      const questions = getDoctorQuestionsArray();
+      if (questions.length === 0) {
+        listEl.innerHTML = `<li class="empty-state" style="list-style: none;">Questions will appear here once tests are loaded or notes are confirmed.</li>`;
+        return;
+      }
+
       listEl.innerHTML = questions.map((q) => `<li>${escapeHtml(q)}</li>`).join("");
     }
 
     function copyQuestions() {
-      const rawNotes = (document.getElementById("patientNotesInput").value || "").trim();
-      const notesValidation = rawNotes ? validatePatientNotes(rawNotes) : { valid: false };
-      const usableNotes = notesValidation.valid ? notesValidation.text : "";
+      const usableNotes = getValidatedUsableNotes();
+      const questions = getDoctorQuestionsArray();
 
-      const items = Array.from(document.querySelectorAll("#questionsList li"))
-        .filter((li) => !li.classList.contains("empty-state"))
-        .map((li, i) => `${i + 1}. ${li.textContent.trim()}`)
-        .join("\n");
-
-      const combined = (usableNotes ? `My Notes / Experience:\n${usableNotes}\n\n` : "") +
+      const items = questions.map((q, i) => `${i + 1}. ${q}`).join("\n");
+      const combined =
+        (usableNotes ? `My Notes / Experience:\n${usableNotes}\n\n` : "") +
         (items ? `Questions for Doctor:\n${items}` : "");
 
       if (!combined.trim()) {
@@ -3291,15 +4065,222 @@
       setTimeout(() => hideAlert("copyFeedback"), 3000);
     }
 
+    // I3: Printable Doctor Handoff Card (includes ONLY confirmed patient note, escaped user text, disclaimer)
+    function openDoctorHandoffCard() {
+      const validTests = currentRows.filter(
+        (r) =>
+          r.test &&
+          r.value !== "" &&
+          !validateRowInputs(r, Boolean(r._badInput)).valueError &&
+          !Number.isNaN(parseFloat(r.value))
+      );
+      const confirmedNote = isNotesConfirmed ? getValidatedUsableNotes() : "";
+      const questions = getDoctorQuestionsArray();
+
+      if (validTests.length === 0 && !confirmedNote) {
+        showAlert("copyFeedback", "Load a report or confirm your notes before opening the Doctor Handoff Card.", "warn", false);
+        setTimeout(() => hideAlert("copyFeedback"), 3500);
+        return;
+      }
+
+      const reportDate = document.getElementById("reportDateInput").value || getLocalTodayIso();
+      const reportLabel = (document.getElementById("reportLabelInput").value || "").trim() || "Lab Report";
+
+      const rowsHtml = validTests.length
+        ? validTests
+            .map((r) => {
+              const st = evaluateStatus(r.value, r.rangeText);
+              const verText = r.verified ? "Verified by patient" : "Unverified";
+              return `
+                <tr>
+                  <td>${escapeHtml(r.test)}</td>
+                  <td><strong>${escapeHtml(String(r.value))}</strong></td>
+                  <td>${escapeHtml(r.unit || "-")}</td>
+                  <td>${escapeHtml(r.rangeText || "No range printed")}</td>
+                  <td>${escapeHtml(st.label)}</td>
+                  <td>${escapeHtml(verText)}</td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="6">No lab values entered.</td></tr>`;
+
+      const noteHtml = confirmedNote
+        ? `<div class="box"><strong>Patient's Confirmed Note:</strong><p>${escapeHtml(confirmedNote)}</p></div>`
+        : `<div class="box muted"><em>No confirmed patient note included.</em></div>`;
+
+      const questionsHtml = questions.length
+        ? `<ol>${questions.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}</ol>`
+        : `<p>No questions generated.</p>`;
+
+      const handoffHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MediLens – Doctor Handoff Card</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #112a2b; margin: 24px; line-height: 1.5; }
+    .disclaimer { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; padding: 10px 14px; border-radius: 6px; font-weight: 600; margin-bottom: 18px; font-size: 13px; }
+    h1 { color: #064e4e; margin: 0 0 4px; font-size: 22px; }
+    .meta { color: #4b6869; font-size: 14px; margin-bottom: 16px; }
+    .box { border: 1px solid #cfe0dc; background: #f2f8f7; padding: 12px 14px; border-radius: 8px; margin-bottom: 18px; }
+    .muted { color: #4b6869; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+    th, td { border: 1px solid #cfe0dc; padding: 8px 10px; text-align: left; }
+    th { background: #e3f1ef; color: #064e4e; }
+    h2 { font-size: 16px; color: #064e4e; margin: 16px 0 8px; }
+    ol { padding-left: 20px; }
+    li { margin-bottom: 6px; font-size: 14px; }
+    .print-btn { background: #0b6e6e; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: 16px; }
+    @media print { .print-btn { display: none; } body { margin: 12px; } }
+  </style>
+</head>
+<body>
+  <button type="button" class="print-btn" onclick="window.print()">Print Handoff Card</button>
+  <div class="disclaimer">MediLens Educational Summary: This tool does not diagnose, predict conditions, or recommend treatment. All values should be reviewed with a qualified doctor.</div>
+  <h1>MediLens – Doctor Handoff Card</h1>
+  <div class="meta"><strong>Report Date:</strong> ${escapeHtml(reportDate)} &nbsp;|&nbsp; <strong>Label:</strong> ${escapeHtml(reportLabel)}</div>
+  ${noteHtml}
+  <h2>Lab Values Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Test</th>
+        <th>Value</th>
+        <th>Unit</th>
+        <th>Lab-Printed Range</th>
+        <th>Status</th>
+        <th>Verification</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>
+  <h2>Questions for Doctor</h2>
+  ${questionsHtml}
+</body>
+</html>`;
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        showAlert("copyFeedback", "Pop-up blocked by browser. Allow pop-ups for this page or use the Print button.", "warn", false);
+        setTimeout(() => hideAlert("copyFeedback"), 4000);
+        return;
+      }
+      win.document.open();
+      win.document.write(handoffHtml);
+      win.document.close();
+    }
+
+    // I4: WhatsApp Share with consent confirmation modal and noopener
+    function requestWhatsAppShare() {
+      const validTests = currentRows.filter(
+        (r) =>
+          r.test &&
+          r.value !== "" &&
+          !validateRowInputs(r, Boolean(r._badInput)).valueError &&
+          !Number.isNaN(parseFloat(r.value))
+      );
+      const confirmedNote = isNotesConfirmed ? getValidatedUsableNotes() : "";
+
+      if (validTests.length === 0 && !confirmedNote) {
+        showAlert("copyFeedback", "Load a report or confirm your notes before sharing.", "warn", false);
+        setTimeout(() => hideAlert("copyFeedback"), 3000);
+        return;
+      }
+
+      openConfirmModal(
+        "Share Summary via WhatsApp?",
+        "This will open WhatsApp with your lab values, printed ranges, neutral status, verification flags, your confirmed note (if any), and an educational disclaimer. Only share with people you trust.",
+        () => {
+          const reportDate = document.getElementById("reportDateInput").value || getLocalTodayIso();
+          const reportLabel = (document.getElementById("reportLabelInput").value || "").trim() || "Lab Report";
+          const lines = [
+            `*MediLens Health Summary*`,
+            `Date: ${reportDate} (${reportLabel})`,
+            ""
+          ];
+
+          if (confirmedNote) {
+            lines.push(`*Confirmed Patient Note:* ${confirmedNote}`, "");
+          }
+
+          if (validTests.length > 0) {
+            lines.push(`*Lab Values:*`);
+            validTests.forEach((r) => {
+              const st = evaluateStatus(r.value, r.rangeText);
+              const ver = r.verified ? "Verified" : "Unverified";
+              const unitStr = r.unit ? ` ${r.unit}` : "";
+              const rangeStr = r.rangeText ? ` | Lab range: ${r.rangeText}` : " | No range printed";
+              lines.push(`- ${r.test}: ${r.value}${unitStr}${rangeStr} (${st.label}, ${ver})`);
+            });
+            lines.push("");
+          }
+
+          lines.push(
+            `_Disclaimer: MediLens is an educational tool and does not diagnose or recommend treatment. Please consult a qualified doctor._`
+          );
+
+          const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        },
+        "Open WhatsApp",
+        false
+      );
+    }
+
     /* -------------------------------------------------------------------------
-       3. LocalStorage Read / Write Helpers
+       3. LocalStorage Read / Write / Export / Import Helpers (Only STORAGE_KEY)
        ------------------------------------------------------------------------- */
+    function sanitizeReportId(rawId) {
+      const cleaned = String(rawId || "").replace(/[^\w-]/g, "");
+      return cleaned || `rep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function validateAndNormalizeReportObject(rep) {
+      if (!rep || typeof rep !== "object") return null;
+      if (typeof rep.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(rep.date)) return null;
+      if (!Array.isArray(rep.tests)) return null;
+
+      const cleanTests = [];
+      for (const t of rep.tests) {
+        if (!t || typeof t !== "object") continue;
+        if (typeof t.test !== "string" || !t.test.trim()) continue;
+        if (typeof t.value !== "number" || !Number.isFinite(t.value)) continue;
+
+        cleanTests.push({
+          test: String(t.test).trim(),
+          value: t.value,
+          unit: String(t.unit || "").trim(),
+          rangeText: String(t.rangeText || "").trim(),
+          method: String(t.method || "").trim(),
+          confidence: typeof t.confidence === "number" && Number.isFinite(t.confidence) ? t.confidence : null,
+          verified: Boolean(t.verified) // B4: Old saved reports without flag count as unverified (false)
+        });
+      }
+
+      if (cleanTests.length === 0) return null;
+
+      return {
+        id: sanitizeReportId(rep.id),
+        date: rep.date,
+        label: String(rep.label || "Lab Report").trim() || "Lab Report",
+        notes: String(rep.notes || ""),
+        notesConfirmed: Boolean(rep.notesConfirmed),
+        savedAt: typeof rep.savedAt === "string" ? rep.savedAt : new Date().toISOString(),
+        tests: cleanTests
+      };
+    }
+
     function readSavedReports() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        if (!Array.isArray(parsed)) return [];
+        // A3: Sanitize ids and validate stored records cleanly
+        return parsed
+          .map((rep) => validateAndNormalizeReportObject(rep))
+          .filter(Boolean);
       } catch (err) {
         console.error("Failed to read localStorage:", err);
         return [];
@@ -3330,7 +4311,7 @@
       }
 
       for (const row of currentRows) {
-        const validation = validateRowInputs(row);
+        const validation = validateRowInputs(row, Boolean(row._badInput));
         if (validation.valueError) {
           showAlert("saveAlert", `Fix invalid value for ${row.test}: ${validation.valueError}.`, "error", false);
           return;
@@ -3348,7 +4329,7 @@
       }
 
       const reportDate = document.getElementById("reportDateInput").value;
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getLocalTodayIso();
       if (!reportDate) {
         showAlert("saveAlert", "Please choose a report date before saving.", "error", false);
         return;
@@ -3367,11 +4348,27 @@
         }
       }
 
+      const hasUnverified = validRows.some((r) => !r.verified);
+      if (hasUnverified) {
+        openConfirmModal(
+          "Save with Unverified Rows?",
+          "Some lab values are still marked as Unverified. You can verify them individually or click 'Mark all verified'. Do you still want to save this report?",
+          () => performSaveReport(validRows, reportDate, rawNotes),
+          "Save Anyway",
+          false
+        );
+        return;
+      }
+
+      performSaveReport(validRows, reportDate, rawNotes);
+    }
+
+    function performSaveReport(validRows, reportDate, rawNotes) {
       const label = (document.getElementById("reportLabelInput").value || "").trim() || "Lab Report";
       const reports = readSavedReports();
 
-      const newReport = {
-        id: "rep_" + Date.now(),
+      const reportPayload = {
+        id: sanitizeReportId(editingReportId || "rep_" + Date.now()),
         date: reportDate,
         label: label,
         notes: rawNotes,
@@ -3383,49 +4380,156 @@
           unit: (r.unit || "").trim(),
           rangeText: (r.rangeText || "").trim(),
           method: (r.method || "").trim(),
-          confidence: typeof r.confidence === "number" ? r.confidence : null
+          confidence: typeof r.confidence === "number" ? r.confidence : null,
+          verified: Boolean(r.verified)
         }))
       };
 
-      reports.push(newReport);
+      let actionWord = "saved";
+      if (editingReportId) {
+        const idx = reports.findIndex((r) => r.id === editingReportId);
+        if (idx >= 0) {
+          reports[idx] = reportPayload;
+          actionWord = "updated";
+        } else {
+          reports.push(reportPayload);
+        }
+      } else {
+        reports.push(reportPayload);
+      }
+
       const ok = writeSavedReports(reports);
 
       if (ok) {
-        showAlert("saveAlert", `Report dated ${reportDate} saved locally on this device.`, "success", false);
+        editingReportId = reportPayload.id;
+        updateEditModeUI();
+        showAlert("saveAlert", `Report dated ${reportDate} ${actionWord} locally on this device.`, "success", false);
         renderHistory();
       } else {
         showAlert("saveAlert", "Could not save to browser storage (storage may be full or restricted).", "error", false);
       }
     }
 
+    function exportBackupJson() {
+      const reports = readSavedReports();
+      if (reports.length === 0) {
+        showAlert("historyAlert", "No saved reports to export yet.", "warn", false);
+        return;
+      }
+      const blob = new Blob(
+        [JSON.stringify({ app: "MediLens", version: 1, exportedAt: new Date().toISOString(), reports }, null, 2)],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `medilens-backup-${getLocalTodayIso()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showAlert("historyAlert", `Exported ${reports.length} report(s) to JSON backup.`, "success", false);
+    }
+
+    // A3: Strict validation & ID sanitization on imported JSON backups
+    function handleImportBackup(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const incoming = Array.isArray(parsed) ? parsed : Array.isArray(parsed.reports) ? parsed.reports : null;
+          if (!incoming) throw new Error("Invalid backup format.");
+
+          const existing = readSavedReports();
+          const byId = new Map(existing.map((r) => [r.id, r]));
+          let added = 0;
+          let skipped = 0;
+
+          for (const rawRep of incoming) {
+            const validRep = validateAndNormalizeReportObject(rawRep);
+            if (!validRep) {
+              skipped++;
+              continue;
+            }
+            if (!byId.has(validRep.id)) added++;
+            byId.set(validRep.id, validRep);
+          }
+
+          writeSavedReports(Array.from(byId.values()));
+          renderHistory();
+          const skippedMsg = skipped > 0 ? ` (${skipped} invalid item(s) skipped.)` : "";
+          showAlert("historyAlert", `Backup imported: ${added} new report(s) added.${skippedMsg}`, "success", false);
+        } catch (err) {
+          showAlert("historyAlert", `Could not import backup: ${err.message}`, "error", false);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // I5: Delete all data button in History tab
+    function requestDeleteAllData() {
+      const reports = readSavedReports();
+      if (reports.length === 0) {
+        showAlert("historyAlert", "There are no saved reports to delete.", "info", false);
+        return;
+      }
+      openConfirmModal(
+        "Delete ALL Saved Data?",
+        `Are you sure you want to permanently delete all ${reports.length} saved report(s) from this device? Consider exporting a backup first.`,
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          editingReportId = null;
+          updateEditModeUI();
+          renderHistory();
+          showAlert("historyAlert", "All saved reports on this device have been deleted.", "success", false);
+        }
+      );
+    }
+
     function renderHistory() {
-      const reports = readSavedReports().sort((a, b) => (a.date > b.date ? -1 : 1));
-      document.getElementById("historyCountBadge").textContent = reports.length;
+      const allReports = readSavedReports().sort((a, b) => (a.date > b.date ? -1 : 1));
+      document.getElementById("historyCountBadge").textContent = allReports.length;
+
+      const searchQ = (document.getElementById("historySearchInput")?.value || "").trim().toLowerCase();
+      const filteredReports = searchQ
+        ? allReports.filter(
+            (r) =>
+              (r.date || "").toLowerCase().includes(searchQ) ||
+              (r.label || "").toLowerCase().includes(searchQ) ||
+              (r.tests || []).some((t) => (t.test || "").toLowerCase().includes(searchQ))
+          )
+        : allReports;
 
       const historyList = document.getElementById("historyList");
-      if (reports.length === 0) {
+      if (allReports.length === 0) {
         historyList.innerHTML = `<div class="empty-state">No saved reports yet. Analyze and save a report first.</div>`;
+      } else if (filteredReports.length === 0) {
+        historyList.innerHTML = `<div class="empty-state">No saved reports match "${escapeHtml(searchQ)}".</div>`;
       } else {
-        historyList.innerHTML = reports
-          .map(
-            (rep) => `
-            <div class="history-item">
-              <div>
-                <strong>${escapeHtml(rep.date)}</strong> &mdash; ${escapeHtml(rep.label)}
-                <div class="card-subtitle">${rep.tests.length} test(s) saved${rep.notes ? " &bull; Includes personal notes" : ""}</div>
+        historyList.innerHTML = filteredReports
+          .map((rep) => {
+            const safeId = sanitizeReportId(rep.id);
+            const verifiedCount = rep.tests.filter((t) => Boolean(t.verified)).length;
+            return `
+              <div class="history-item">
+                <div>
+                  <strong>${escapeHtml(rep.date)}</strong> &mdash; ${escapeHtml(rep.label)}
+                  <div class="card-subtitle">${rep.tests.length} test(s) saved (${verifiedCount} verified)${rep.notes ? " &bull; Includes personal notes" : ""}</div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm btn-soft" onclick="loadSavedReport('${safeId}')">Open in Analyzer</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="requestDeleteSavedReport('${safeId}', '${escapeHtml(rep.date)}')">Delete</button>
+                </div>
               </div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-sm btn-soft" onclick="loadSavedReport('${rep.id}')">Open in Analyzer</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="requestDeleteSavedReport('${rep.id}', '${escapeHtml(rep.date)}')">Delete</button>
-              </div>
-            </div>
-          `
-          )
+            `;
+          })
           .join("");
       }
 
       const availableTests = new Set();
-      reports.forEach((rep) => {
+      allReports.forEach((rep) => {
         rep.tests.forEach((t) => {
           const canonical = normalizeTestName(t.test) || t.test;
           availableTests.add(canonical);
@@ -3454,9 +4558,14 @@
     }
 
     function loadSavedReport(reportId) {
+      const safeTargetId = sanitizeReportId(reportId);
       const reports = readSavedReports();
-      const found = reports.find((r) => r.id === reportId);
+      const found = reports.find((r) => r.id === safeTargetId);
       if (!found) return;
+
+      editingReportId = found.id;
+      lastProcessedCanvases = [];
+      updateEditModeUI();
 
       currentRows = found.tests.map((t) => ({
         test: t.test,
@@ -3464,7 +4573,10 @@
         unit: t.unit || "",
         rangeText: t.rangeText || "",
         method: t.method || "",
-        confidence: typeof t.confidence === "number" ? t.confidence : null
+        confidence: typeof t.confidence === "number" ? t.confidence : null,
+        bbox: null,
+        pageIndex: null,
+        verified: Boolean(t.verified) // B4: Old reports without verified flag load as false
       }));
       document.getElementById("reportDateInput").value = found.date;
       document.getElementById("reportLabelInput").value = found.label;
@@ -3489,16 +4601,21 @@
     }
 
     function requestDeleteSavedReport(reportId, reportDate) {
+      const safeId = sanitizeReportId(reportId);
       openConfirmModal(
         "Delete Saved Report?",
         `Are you sure you want to delete the saved report from ${reportDate}? This cannot be undone.`,
-        () => deleteSavedReport(reportId)
+        () => deleteSavedReport(safeId)
       );
     }
 
     function deleteSavedReport(reportId) {
       const reports = readSavedReports().filter((r) => r.id !== reportId);
       writeSavedReports(reports);
+      if (editingReportId === reportId) {
+        editingReportId = null;
+        updateEditModeUI();
+      }
       renderHistory();
     }
 
@@ -3508,63 +4625,87 @@
     function normalizeUnitAndValue(testName, value, rawUnit) {
       const unitClean = (rawUnit || "").trim().toLowerCase().replace(/\s+/g, "");
       if (!unitClean) {
-        return { normUnit: "", normValue: value, converted: false };
+        return { normUnit: "", normValue: value, scaleFactor: 1, converted: false };
       }
 
-      // Exact 1:1 equivalent unit text aliases
       if (["g/dl", "gm/dl", "g%", "gm%"].includes(unitClean)) {
-        return { normUnit: "g/dL", normValue: value, converted: unitClean !== "g/dl" };
+        return { normUnit: "g/dL", normValue: value, scaleFactor: 1, converted: unitClean !== "g/dl" };
+      }
+      if (unitClean === "g/l" && testName === "Hemoglobin") {
+        return { normUnit: "g/dL", normValue: Number((value / 10).toFixed(2)), scaleFactor: 0.1, converted: true };
       }
       if (["mg/dl", "mg%"].includes(unitClean)) {
-        return { normUnit: "mg/dL", normValue: value, converted: unitClean !== "mg/dl" };
+        return { normUnit: "mg/dL", normValue: value, scaleFactor: 1, converted: unitClean !== "mg/dl" };
       }
       if (["uiu/ml", "miu/ml", "miu/l"].includes(unitClean)) {
-        return { normUnit: "uIU/mL", normValue: value, converted: unitClean !== "uiu/ml" };
+        return { normUnit: "uIU/mL", normValue: value, scaleFactor: 1, converted: unitClean !== "uiu/ml" };
       }
       if (["u/l", "iu/l"].includes(unitClean)) {
-        return { normUnit: "U/L", normValue: value, converted: unitClean !== "u/l" };
+        return { normUnit: "U/L", normValue: value, scaleFactor: 1, converted: unitClean !== "u/l" };
       }
       if (["meq/l", "mmol/l"].includes(unitClean) && ["Sodium", "Potassium"].includes(testName)) {
-        // Monovalent ions (Na+, K+): 1 mEq/L === 1 mmol/L
-        return { normUnit: "mEq/L", normValue: value, converted: unitClean !== "meq/l" };
+        return { normUnit: "mEq/L", normValue: value, scaleFactor: 1, converted: unitClean !== "meq/l" };
       }
 
-      // Platelets: convert lakhs/cumm, cells/cumm, /cumm, 10^3/uL -> 10^3/uL
+      if (unitClean === "mmol/l" && ["Fasting Glucose", "Postprandial Glucose"].includes(testName)) {
+        const f = 18.0182;
+        return { normUnit: "mg/dL", normValue: Number((value * f).toFixed(1)), scaleFactor: f, converted: true };
+      }
+
+      if (unitClean === "mmol/l" && ["Total Cholesterol", "HDL", "LDL", "VLDL"].includes(testName)) {
+        const f = 38.67;
+        return { normUnit: "mg/dL", normValue: Number((value * f).toFixed(1)), scaleFactor: f, converted: true };
+      }
+
+      if (unitClean === "mmol/l" && testName === "Triglycerides") {
+        const f = 88.57;
+        return { normUnit: "mg/dL", normValue: Number((value * f).toFixed(1)), scaleFactor: f, converted: true };
+      }
+
+      if (["umol/l", "µmol/l"].includes(unitClean) && testName === "Creatinine") {
+        const f = 1 / 88.4;
+        return { normUnit: "mg/dL", normValue: Number((value * f).toFixed(2)), scaleFactor: f, converted: true };
+      }
+
       if (testName === "Platelets") {
         if (["lakhs/cumm", "lakh/cumm", "lakhs/ul", "lakh/ul"].includes(unitClean)) {
-          return { normUnit: "10^3/uL", normValue: Number((value * 100).toFixed(2)), converted: true };
+          return { normUnit: "10^3/uL", normValue: Number((value * 100).toFixed(2)), scaleFactor: 100, converted: true };
         }
         if (["cells/cumm", "/cumm", "/ul", "/mm3"].includes(unitClean)) {
-          return { normUnit: "10^3/uL", normValue: Number((value / 1000).toFixed(2)), converted: true };
+          return { normUnit: "10^3/uL", normValue: Number((value / 1000).toFixed(2)), scaleFactor: 0.001, converted: true };
         }
-        if (["10^3/ul", "x10^3/ul", "k/ul", "thousand/cumm"].includes(unitClean)) {
-          return { normUnit: "10^3/uL", normValue: value, converted: unitClean !== "10^3/ul" };
+        if (["10^3/ul", "x10^3/ul", "k/ul", "thousand/cumm", "10^9/l", "x10^9/l"].includes(unitClean)) {
+          return { normUnit: "10^3/uL", normValue: value, scaleFactor: 1, converted: unitClean !== "10^3/ul" };
         }
       }
 
-      // WBC: convert cells/cumm, /cumm, /mm3, /uL <-> 10^3/uL
       if (testName === "WBC") {
-        if (["10^3/ul", "x10^3/ul", "k/ul", "thousand/cumm"].includes(unitClean)) {
-          return { normUnit: "cells/cumm", normValue: Number((value * 1000).toFixed(2)), converted: true };
+        if (["10^3/ul", "x10^3/ul", "k/ul", "thousand/cumm", "10^9/l", "x10^9/l"].includes(unitClean)) {
+          return { normUnit: "cells/cumm", normValue: Number((value * 1000).toFixed(2)), scaleFactor: 1000, converted: true };
         }
         if (["cells/cumm", "/cumm", "/ul", "/mm3"].includes(unitClean)) {
-          return { normUnit: "cells/cumm", normValue: value, converted: unitClean !== "cells/cumm" };
+          return { normUnit: "cells/cumm", normValue: value, scaleFactor: 1, converted: unitClean !== "cells/cumm" };
         }
       }
 
-      return { normUnit: rawUnit.trim(), normValue: value, converted: false };
+      return { normUnit: rawUnit.trim(), normValue: value, scaleFactor: 1, converted: false };
     }
 
     function renderTrendChart() {
       const selectedTest = document.getElementById("trendTestSelect").value;
       const tbody = document.getElementById("trendTableBody");
-      const canvas = document.getElementById("trendChartCanvas");
+      const chartBox = document.getElementById("chartBox");
       hideAlert("trendCompatAlert");
 
       if (trendChartInstance) {
         trendChartInstance.destroy();
         trendChartInstance = null;
       }
+
+      if (!document.getElementById("trendChartCanvas")) {
+        chartBox.innerHTML = `<canvas id="trendChartCanvas"></canvas>`;
+      }
+      const canvas = document.getElementById("trendChartCanvas");
 
       if (!selectedTest) {
         tbody.innerHTML = `<tr><td colspan="8" class="empty-state">Select a test above to view its historical trend.</td></tr>`;
@@ -3580,10 +4721,8 @@
           if (canonical === selectedTest) {
             const norm = normalizeUnitAndValue(canonical, t.value, t.unit);
             const bounds = parseRangeBounds(t.rangeText);
-            // Scale bounds too if value was converted (e.g. Platelets lakhs -> 10^3/uL)
-            const scaleFactor = t.value ? norm.normValue / t.value : 1;
-            const scaledMin = bounds.min !== null ? Number((bounds.min * scaleFactor).toFixed(2)) : null;
-            const scaledMax = bounds.max !== null ? Number((bounds.max * scaleFactor).toFixed(2)) : null;
+            const scaledMin = bounds.min !== null ? Number((bounds.min * norm.scaleFactor).toFixed(2)) : null;
+            const scaledMax = bounds.max !== null ? Number((bounds.max * norm.scaleFactor).toFixed(2)) : null;
 
             rawPoints.push({
               date: rep.date,
@@ -3607,11 +4746,9 @@
         return;
       }
 
-      // Base unit is the latest report's normalized unit (or first non-empty unit)
       const nonEmptyUnits = rawPoints.map((p) => p.normUnit).filter(Boolean);
       const baseUnit = nonEmptyUnits.length > 0 ? nonEmptyUnits[nonEmptyUnits.length - 1] : "";
 
-      // Check cross-lab methods and range differences
       const distinctMethods = Array.from(new Set(rawPoints.map((p) => p.method.toUpperCase()).filter(Boolean)));
       const distinctRanges = Array.from(new Set(rawPoints.map((p) => cleanOcrText(p.rangeText).trim()).filter(Boolean)));
 
@@ -3645,7 +4782,6 @@
         };
       });
 
-      // Show compatibility warning if units, methods, or ranges differ
       const warnings = [];
       if (unitMismatchCount > 0) {
         warnings.push(
@@ -3680,8 +4816,13 @@
         })
         .join("");
 
+      if (typeof Chart === "undefined") {
+        chartBox.innerHTML = `<div class="empty-state">Trend chart unavailable offline (table comparison above still works).</div>`;
+        return;
+      }
+
       const chartPoints = evaluatedPoints.filter((p) => !p.unitIncompatible);
-      if (typeof Chart !== "undefined" && chartPoints.length > 0) {
+      if (chartPoints.length > 0) {
         const ctx = canvas.getContext("2d");
         const hasMinBand = chartPoints.some((p) => p.minBand !== null);
         const hasMaxBand = chartPoints.some((p) => p.maxBand !== null);
@@ -3740,6 +4881,19 @@
               legend: {
                 display: true,
                 position: "top"
+              },
+              tooltip: {
+                callbacks: {
+                  afterBody: (items) => {
+                    const idx = items[0]?.dataIndex;
+                    if (idx === undefined || !chartPoints[idx]) return "";
+                    const pt = chartPoints[idx];
+                    const lines = [`Recorded: ${pt.rawValue} ${pt.rawUnit}`];
+                    if (pt.method) lines.push(`Method: ${pt.method}`);
+                    if (pt.rangeText) lines.push(`Lab Range: ${pt.rangeText}`);
+                    return lines;
+                  }
+                }
               }
             },
             scales: {
@@ -3763,6 +4917,10 @@
     }
 
     function loadSampleReport() {
+      editingReportId = null;
+      lastProcessedCanvases = [];
+      updateEditModeUI();
+
       const sampleOcr = [
         "CITY DIAGNOSTIC LABORATORY (SYNTHETIC SAMPLE)",
         "Report Date: 15/02/2026",
@@ -3777,7 +4935,7 @@
         "Diabetes & Lipid Profile",
         "Hemoglobin A1c   6.4   %   4.0 - 5.6   HPLC",
         "Fasting Glucose   108   mg/dL   70 - 100   Hexokinase",
-        "Total Cholesterol   218   mg/dL   < 200",
+        "Total Cholesterol   218   mg/dL   <= 200",
         "HDL Cholesterol   46   mg/dL   > 40",
         "Non-HDL Cholesterol   172   mg/dL   < 130",
         "Cholesterol/HDL Ratio   4.7   < 5.0",
@@ -3807,7 +4965,64 @@
         `<div class="preview-placeholder"><strong>Synthetic Demo Report Active</strong><br/>Includes CBC, HbA1c, Lipid, Free/Total Thyroid, Liver &amp; Vitamins.</div>`;
       document.getElementById("reportLabelInput").value = "Sample Checkup";
 
-      processExtractedText(cleaned, null);
+      processExtractedText(cleaned, null, "Synthetic Sample");
+    }
+
+    // I7: Console-only self-tests run once on load
+    function runParserTests() {
+      // 1. Hb:11.8 | g/dL | (13.0–17.0)
+      const r1 = parseReportText(cleanOcrText("Hb:11.8 | g/dL | (13.0–17.0)"));
+      console.assert(
+        r1.length === 1 && r1[0].test === "Hemoglobin" && r1[0].value === 11.8 && r1[0].unit === "g/dL" && r1[0].rangeText === "13.0 - 17.0",
+        "Test 1 failed (Hb parsing)", r1
+      );
+
+      // 2. Total WBC Count 7,4OO cells/cumm 4,000 — 11,000
+      const r2 = parseReportText(cleanOcrText("Total WBC Count   7,4OO   cells/cumm   4,000 — 11,000"));
+      console.assert(
+        r2.length === 1 && r2[0].test === "WBC" && r2[0].value === 7400 && r2[0].unit === "cells/cumm" && r2[0].rangeText === "4,000 - 11,000",
+        "Test 2 failed (WBC 7,4OO parsing)", r2
+      );
+
+      // 3. Hemoglobin A1c 6.4 % 4.0 - 5.6 -> HbA1c (not Hemoglobin)
+      const r3 = parseReportText(cleanOcrText("Hemoglobin A1c   6.4   %   4.0 - 5.6"));
+      console.assert(
+        r3.length === 1 && r3[0].test === "HbA1c" && r3[0].value === 6.4 && r3[0].unit === "%",
+        "Test 3 failed (HbA1c vs Hemoglobin)", r3
+      );
+
+      // 4. Free T3 vs Total T3 are different tests
+      const r4 = parseReportText(cleanOcrText("Free T3   3.1   pg/mL   2.0 - 4.4\nTotal T3   1.2   ng/mL   0.8 - 2.0"));
+      console.assert(
+        r4.length === 2 && r4[0].test === "Free T3" && r4[1].test === "Total T3",
+        "Test 4 failed (Free T3 vs Total T3)", r4
+      );
+
+      // 5. Non-HDL Cholesterol & Cholesterol/HDL Ratio skipped
+      const r5 = parseReportText(cleanOcrText("Non-HDL Cholesterol   172   mg/dL   < 130\nCholesterol/HDL Ratio   4.7   < 5.0"));
+      console.assert(r5.length === 0, "Test 5 failed (Non-HDL & Ratio should be skipped)", r5);
+
+      // 6. Platelet Count 2.4 lakhs/cumm 1.5 - 4.5
+      const r6 = parseReportText(cleanOcrText("Platelet Count   2.4   lakhs/cumm   1.5 - 4.5"));
+      console.assert(
+        r6.length === 1 && r6[0].test === "Platelets" && r6[0].value === 2.4 && r6[0].unit === "lakhs/cumm" && r6[0].rangeText === "1.5 - 4.5",
+        "Test 6 failed (Platelets)", r6
+      );
+
+      // 7. Total Cholesterol 218 mg/dL <= 200 -> range "<= 200" & inclusive/exclusive boundary checks
+      const r7 = parseReportText(cleanOcrText("Total Cholesterol   218   mg/dL   <= 200"));
+      console.assert(
+        r7.length === 1 &&
+          r7[0].test === "Total Cholesterol" &&
+          r7[0].value === 218 &&
+          r7[0].rangeText === "<= 200" &&
+          evaluateStatus(r7[0].value, r7[0].rangeText).code === "above" &&
+          evaluateStatus(200, "<= 200").code === "within" &&
+          evaluateStatus(200, "< 200").code === "above" &&
+          evaluateStatus(40, ">= 40").code === "within" &&
+          evaluateStatus(40, "> 40").code === "below",
+        "Test 7 failed (<= 200 range & boundary checks)", r7
+      );
     }
 
     function escapeHtml(str) {
@@ -3823,5 +5038,3 @@
   </script>
 </body>
 </html>
-
-
